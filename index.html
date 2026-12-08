@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Tico — Seu Assistente Multifuncional para Discord</title>
+    <meta name="description" content="Transforme seu servidor Discord com o Tico. Moderação inteligente, comandos de diversão, sistema social e utilidades essenciais.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Ícones Modernos) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuração Personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        tico: {
+                            dark: '#060B19',       // Azul muito escuro (Fundo principal)
+                            card: '#0D152B',       // Azul escuro para cartões
+                            border: '#1B284A',     // Borda sutil azulada
+                            primary: '#38BDF8',    // Azul-claro vibrante (Sky 400)
+                            accent: '#0284C7',     // Azul médio para hover (Sky 600)
+                            glow: 'rgba(56, 189, 248, 0.25)'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos de iluminação e efeitos personalizados */
+        body {
+            background-color: #060B19;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 75%);
+        }
+
+        .glass-nav {
+            background: rgba(6, 11, 25, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-primary-glow {
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Animação de entrada ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tico-primary selection:text-tico-dark">
+
+    <!-- =====================================================================
+         CONFIGURAÇÃO DO BOT (EDITE APENAS AQUI PARA PERSONALIZAR TUDO NO SITE)
+         ===================================================================== -->
+    <script>
+        const BOT_CONFIG = {
+            // Nome do seu bot
+            nome: "Tico",
+            
+            // ID da aplicação do bot no Discord Developer Portal (usado para gerar o link OAuth2 caso o link direto não seja preenchido)
+            botId: "1571160474161250374",
+            
+            // Permissões padrão caso o link seja gerado automaticamente (8 = Administrador, ou calcule no Developer Portal)
+            permissoes: "1101931858966",
+
+            // Link de convite OAuth2 direto (Deixe vazio "" para usar o botId automaticamente, ou cole seu link completo aqui)
+            linkConviteOAuth2: "https://discord.com/oauth2/authorize?client_id=1571160474161250374&permissions=1101931858966&integration_type=0&scope=bot",
+
+            // Link permanente do seu servidor oficial de suporte no Discord
+            linkServidorSuporte: "https://discord.gg/cdJTX7epsj",
+
+            // URL da imagem/avatar do bot (pode ser um link externo ou caminho local como "./assets/tico-avatar.png")
+            avatarUrl: "./assets/tico_logo.png",
+
+            // Descrição curta exibida na seção principal
+            descricaoCurta: "O Tico é um bot multifuncional desenvolvido para tornar seu servidor do Discord mais organizado, divertido e fácil de administrar."
+        };
+    </script>
+
+    <!-- =====================================================================
+         CABEÇALHO / NAVEGAÇÃO
+         ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo e Nome -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-tico-primary/60 group-hover:border-tico-primary transition-colors">
+                        <img data-bot-avatar src="" alt="Avatar do Bot" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=T'">
+                    </div>
+                    <span data-bot-name class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-tico-primary transition-colors">
+                        Tico
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Início</a>
+                    <a href="#funcionalidades" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Funcionalidades</a>
+                    <a href="#sobre" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Sobre o Bot</a>
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-300 hover:text-tico-primary transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-discord-logo text-lg"></i> Suporte
+                    </a>
+                </nav>
+
+                <!-- Botão CTA Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-tico-primary hover:bg-sky-300 text-tico-dark font-bold text-sm btn-primary-glow flex items-center gap-2">
+                        <i class="ph-bold ph-plus-circle text-lg"></i>
+                        <span>Adicionar o <span data-bot-name>Tico</span></span>
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                        <i id="mobile-menu-icon" class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-tico-card border-b border-tico-border px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-tico-primary">Início</a>
+            <a href="#funcionalidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-tico-primary">Funcionalidades</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-tico-primary">Sobre o Bot</a>
+            <div class="pt-3 border-t border-tico-border flex flex-col gap-3">
+                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-tico-primary text-tico-dark font-bold text-center flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-plus-circle text-xl"></i>
+                    <span>Adicionar o <span data-bot-name>Tico</span></span>
+                </a>
+                <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-white/5 border border-tico-border text-white font-semibold text-center flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-discord-logo text-xl text-tico-primary"></i>
+                    <span>Servidor de Suporte</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SEÇÃO PRINCIPAL (HERO SECTION)
+         ===================================================================== -->
+    <main>
+        <section id="inicio" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 hero-glow overflow-hidden">
+            <!-- Elementos decorativos de luz de fundo -->
+            <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-tico-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                
+                <!-- Badge de Status -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tico-card border border-tico-border text-xs sm:text-sm font-medium text-tico-primary mb-8 shadow-lg">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tico-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tico-primary"></span>
+                    </span>
+                    <span>Assistente Oficial para Comunidades Discord</span>
+                </div>
+
+                <!-- Avatar em Destaque -->
+                <div class="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-8 animate-float">
+                    <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-tico-accent to-tico-primary opacity-50 blur-lg"></div>
+                    <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-b from-tico-primary to-tico-border shadow-2xl">
+                        <img data-bot-avatar src="" alt="Avatar Oficial do Tico" class="w-full h-full rounded-full object-cover bg-tico-card" onerror="this.src='https://placehold.co/400x400/0D152B/38BDF8?text=Tico'">
+                    </div>
+                    <!-- Selo verificado decorativo -->
+                    <div class="absolute bottom-1 right-1 bg-tico-primary text-tico-dark px-2.5 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 shadow-md border-2 border-tico-dark" title="Bot Oficial">
+                        <i class="ph-fill ph-check-circle"></i> APP
+                    </div>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-6">
+                    Conheça o <span data-bot-name class="text-transparent bg-clip-text bg-gradient-to-r from-white via-tico-primary to-sky-400">Tico</span>
+                </h1>
+
+                <!-- Descrição Curta e Atrativa -->
+                <p id="hero-description" class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10">
+                    O assistente multifuncional definitivo para o seu servidor Discord. Eleve o nível da sua comunidade com moderação inteligente, diversão interativa, sistema social e utilidades práticas.
+                </p>
+
+                <!-- Botões Principais de Ação -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+                    <!-- Botão 1: Adicionar o Tico -->
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-primary hover:bg-sky-300 text-tico-dark font-extrabold text-base sm:text-lg btn-primary-glow flex items-center justify-center gap-3">
+                        <i class="ph-fill ph-discord-logo text-2xl"></i>
+                        <span>Adicionar o <span data-bot-name>Tico</span></span>
+                    </a>
+
+                    <!-- Botão 2: Servidor de Suporte -->
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-card hover:bg-slate-800/80 text-white border border-tico-border hover:border-tico-primary/50 font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3">
+                        <i class="ph-bold ph-headset text-xl text-tico-primary"></i>
+                        <span>Servidor de Suporte</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SEÇÃO DE FUNCIONALIDADES
+             ===================================================================== -->
+        <section id="funcionalidades" class="py-20 lg:py-28 relative border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Cabeçalho da Seção -->
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <span class="text-tico-primary font-bold text-sm uppercase tracking-wider">Recursos Completos</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
+                        Tudo o que seu servidor precisa em um só lugar
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg">
+                        Comandos rápidos, intuitivos e organizados para manter sua comunidade ativa, segura e divertida todos os dias.
+                    </p>
+                </div>
+
+                <!-- Grid de Categorias (4 Cards) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                    
+                    <!-- Categoria 1: Moderação -->
+                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-tico-primary/10 border border-tico-primary/20 flex items-center justify-center text-tico-primary mb-6">
+                                <i class="ph-duotone ph-shield-check text-3xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Moderação</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Ferramentas completas para administrar e proteger seu servidor contra spam, raids e infrações com agilidade.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Banimento, expulsão e mute</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Limpeza rápida de chat</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Registro de advertências</li>
+                        </ul>
+                    </div>
+
+                    <!-- Categoria 2: Diversão -->
+                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-6">
+                                <i class="ph-duotone ph-game-controller text-3xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Diversão</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Comandos interativos e minigames criativos para engajar os membros e animar os canais de texto.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Minigames e desafios</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Manipulação de imagens</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Interações entre membros</li>
+                        </ul>
+                    </div>
+
+                    <!-- Categoria 3: Social -->
+                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-blue-400/10 border border-blue-400/20 flex items-center justify-center text-blue-400 mb-6">
+                                <i class="ph-duotone ph-users-three text-3xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Social</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Fortaleça os laços da comunidade com perfis personalizáveis, pontos de reputação e rankings.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Perfil de usuário customizado</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Sistema de reputação (+rep)</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Economia e ranking global</li>
+                        </ul>
+                    </div>
+
+                    <!-- Categoria 4: Utilidades -->
+                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 mb-6">
+                                <i class="ph-duotone ph-wrench text-3xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Utilidades</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Ferramentas práticas no dia a dia que facilitam o gerenciamento e trazem informações úteis em segundos.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Informações de servidor e avatar</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Sorteios e enquetes rápidas</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Lembretes e calculadora</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SEÇÃO DE INFORMAÇÕES SOBRE O TICO
+             ===================================================================== -->
+        <section id="sobre" class="py-20 lg:py-28 relative bg-gradient-to-b from-transparent via-tico-card/40 to-transparent border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-tico-card border border-tico-border rounded-[2rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden reveal">
+                    
+                    <!-- Brilho sutil interno -->
+                    <div class="absolute -right-24 -top-24 w-80 h-80 bg-tico-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+                        
+                        <!-- Coluna Esquerda: Texto Principal -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tico-primary/10 text-tico-primary text-xs font-bold uppercase tracking-wider">
+                                <i class="ph-fill ph-sparkle"></i> Sobre o Projeto
+                            </div>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                                Feito sob medida para elevar o padrão da sua comunidade
+                            </h2>
+                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                                O <strong data-bot-name class="text-white">Tico</strong> nasceu com a missão de unir desempenho, simplicidade e recursos completos em uma única aplicação, evitando que você precise encher seu servidor com dezenas de bots diferentes.
+                            </p>
+                            <div class="pt-2">
+                                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-tico-primary hover:text-sky-300 font-bold text-base group">
+                                    <span>Convidar o <span data-bot-name>Tico</span> agora mesmo</span>
+                                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: 3 Pilares -->
+                        <div class="lg:col-span-6 space-y-5">
+                            
+                            <!-- Pilar 1 -->
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-tico-dark/60 border border-white/5">
+                                <div class="w-12 h-12 rounded-xl bg-tico-primary/15 text-tico-primary flex items-center justify-center shrink-0">
+                                    <i class="ph-duotone ph-users text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-white mb-1">Desenvolvido para comunidades do Discord</h3>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Projetado para atender desde pequenos grupos de amigos até grandes servidores públicos com milhares de membros.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Pilar 2 -->
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-tico-dark/60 border border-white/5">
+                                <div class="w-12 h-12 rounded-xl bg-tico-primary/15 text-tico-primary flex items-center justify-center shrink-0">
+                                    <i class="ph-duotone ph-arrows-clockwise text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-white mb-1">Atualizações e melhorias constantes</h3>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Novos comandos, otimizações de resposta e ajustes baseados diretamente nas sugestões da comunidade no servidor oficial.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Pilar 3 -->
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-tico-dark/60 border border-white/5">
+                                <div class="w-12 h-12 rounded-xl bg-tico-primary/15 text-tico-primary flex items-center justify-center shrink-0">
+                                    <i class="ph-duotone ph-lightning text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-white mb-1">Foco em praticidade, organização e diversão</h3>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Interface limpa nos comandos (Slash Commands), respostas rápidas e zero complicação para configurar e usar.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             CHAMADA FINAL (CTA BANNER)
+             ===================================================================== -->
+        <section class="py-16 lg:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
+                    Pronto para transformar seu servidor?
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto">
+                    Adicione o <span data-bot-name>Tico</span> gratuitamente em poucos cliques e descubra um novo jeito de gerenciar e divertir sua comunidade.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-primary hover:bg-sky-300 text-tico-dark font-extrabold text-base btn-primary-glow flex items-center justify-center gap-2.5">
+                        <i class="ph-bold ph-plus-circle text-xl"></i>
+                        <span>Adicionar o <span data-bot-name>Tico</span></span>
+                    </a>
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-card hover:bg-slate-800 text-white border border-tico-border font-bold text-base transition-colors flex items-center justify-center gap-2.5">
+                        <i class="ph-fill ph-discord-logo text-xl text-tico-primary"></i>
+                        <span>Entrar no Servidor Oficial</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         RODAPÉ PROFISSIONAL
+         ===================================================================== -->
+    <footer class="bg-tico-card/80 border-t border-tico-border pt-12 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/5">
+                
+                <!-- Logo e Nome -->
+                <div class="flex items-center gap-3">
+                    <img data-bot-avatar src="" alt="Logo Tico" class="w-10 h-10 rounded-full border border-tico-primary/50 object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=T'">
+                    <div>
+                        <span data-bot-name class="font-display font-extrabold text-lg text-white block leading-none">Tico</span>
+                        <span class="text-xs text-slate-400">Assistente Multifuncional Discord</span>
+                    </div>
+                </div>
+
+                <!-- Links Funcionais do Rodapé -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+                    <a href="#inicio" class="text-slate-400 hover:text-white transition-colors">Início</a>
+                    <a href="#funcionalidades" class="text-slate-400 hover:text-white transition-colors">Funcionalidades</a>
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="text-tico-primary hover:text-sky-300 transition-colors flex items-center gap-1.5">
+                        <i class="ph-bold ph-plus-circle"></i> Adicionar Bot
+                    </a>
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-tico-primary transition-colors flex items-center gap-1.5">
+                        <i class="ph-fill ph-discord-logo"></i> Servidor Oficial
+                    </a>
+                </div>
+            </div>
+
+            <!-- Direitos Autorais e Mensagem -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
+                <p>
+                    &copy; <span id="current-year"></span> <span data-bot-name class="text-slate-200 font-semibold">Tico</span>. Todos os direitos reservados.
+                </p>
+                <p class="flex items-center gap-1.5 text-slate-300">
+                    Desenvolvido com dedicação para a comunidade Discord. <i class="ph-fill ph-heart text-tico-primary"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT (APLICAÇÃO DAS CONFIGURAÇÕES E INTERATIVIDADE)
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Definir o ano atual no rodapé
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 2. Aplicar Nome do Bot em toda a página
+            document.title = `${BOT_CONFIG.nome} — Seu Assistente Multifuncional para Discord`;
+            document.querySelectorAll('[data-bot-name]').forEach(el => {
+                el.textContent = BOT_CONFIG.nome;
+            });
+
+            // 3. Aplicar Descrição
+            const descEl = document.getElementById('hero-description');
+            if (descEl && BOT_CONFIG.descricaoCurta) {
+                descEl.textContent = BOT_CONFIG.descricaoCurta;
+            }
+
+            // 4. Aplicar Avatar do Bot
+            document.querySelectorAll('[data-bot-avatar]').forEach(img => {
+                img.src = BOT_CONFIG.avatarUrl;
+                img.alt = `Avatar oficial do bot ${BOT_CONFIG.nome}`;
+            });
+
+            // 5. Configurar Link de Convite OAuth2
+            // Se linkConviteOAuth2 estiver preenchido, usa ele. Caso contrário, monta automaticamente usando o botId.
+            let oauthUrl = BOT_CONFIG.linkConviteOAuth2.trim();
+            if (!oauthUrl) {
+                oauthUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(BOT_CONFIG.botId)}&permissions=${encodeURIComponent(BOT_CONFIG.permissoes)}&scope=bot%20applications.commands`;
+            }
+
+            document.querySelectorAll('[data-link-convite]').forEach(link => {
+                link.href = oauthUrl;
+            });
+
+            // 6. Configurar Link do Servidor de Suporte
+            document.querySelectorAll('[data-link-suporte]').forEach(link => {
+                link.href = BOT_CONFIG.linkServidorSuporte;
+            });
+
+            // 7. Controle do Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileIcon.classList.replace('ph-list', 'ph-x');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileIcon.classList.replace('ph-x', 'ph-list');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileIcon.classList.replace('ph-x', 'ph-list');
+                });
+            });
+
+            // 8. Animação suave de aparição ao rolar (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
