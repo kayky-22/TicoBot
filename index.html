@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Tico — Seu Assistente Multifuncional para Discord</title>
-    <meta name="description" content="Transforme seu servidor Discord com o Tico. Moderação inteligente, comandos de diversão, sistema social e utilidades essenciais.">
+    <title id="page-title">Pingo — Seu Assistente Multifuncional para Discord</title>
+    <meta name="description" content="Transforme seu servidor Discord com o Pingo. Moderação inteligente, comandos de diversão, sistema social e utilidades essenciais.">
     
+    <!-- Favicon dinâmico (será atualizado automaticamente com o avatarUrl) -->
+    <link id="site-favicon" rel="icon" type="image/png" href="./assets/Pingo_logo.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -27,7 +30,7 @@
                         display: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        tico: {
+                        Pingo: {
                             dark: '#060B19',       // Azul muito escuro (Fundo principal)
                             card: '#0D152B',       // Azul escuro para cartões
                             border: '#1B284A',     // Borda sutil azulada
@@ -102,7 +105,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-tico-primary selection:text-tico-dark">
+<body class="antialiased selection:bg-Pingo-primary selection:text-Pingo-dark">
 
     <!-- =====================================================================
          CONFIGURAÇÃO DO BOT (EDITE APENAS AQUI PARA PERSONALIZAR TUDO NO SITE)
@@ -110,7 +113,7 @@
     <script>
         const BOT_CONFIG = {
             // Nome do seu bot
-            nome: "Tico",
+            nome: "Pingo",
             
             // ID da aplicação do bot no Discord Developer Portal (usado para gerar o link OAuth2 caso o link direto não seja preenchido)
             botId: "1571160474161250374",
@@ -124,11 +127,11 @@
             // Link permanente do seu servidor oficial de suporte no Discord
             linkServidorSuporte: "https://discord.gg/cdJTX7epsj",
 
-            // URL da imagem/avatar do bot (pode ser um link externo ou caminho local como "./assets/tico-avatar.png")
-            avatarUrl: "./assets/tico_logo.png",
+            // URL da imagem/avatar do bot (usada no logo do topo, avatar principal, rodapé e ícone da aba)
+            avatarUrl: "./assets/Pingo_logo.png",
 
             // Descrição curta exibida na seção principal
-            descricaoCurta: "O Tico é um bot multifuncional desenvolvido para tornar seu servidor do Discord mais organizado, divertido e fácil de administrar."
+            descricaoCurta: "O Pingo é um bot multifuncional desenvolvido para tornar seu servidor do Discord mais organizado, divertido e fácil de administrar."
         };
     </script>
 
@@ -139,13 +142,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Logo e Nome -->
+                <!-- Logo (avatarUrl) e Nome do Site -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-tico-primary/60 group-hover:border-tico-primary transition-colors">
-                        <img data-bot-avatar src="" alt="Avatar do Bot" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=T'">
+                    <div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-Pingo-primary/60 group-hover:border-Pingo-primary transition-colors shadow-md shadow-Pingo-primary/10 shrink-0">
+                        <img data-bot-avatar src="./assets/Pingo_logo.png" alt="Logo Pingo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=P'">
                     </div>
-                    <span data-bot-name class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-tico-primary transition-colors">
-                        Tico
+                    <span data-bot-name class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-Pingo-primary transition-colors">
+                        Pingo
                     </span>
                 </a>
 
@@ -154,16 +157,16 @@
                     <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Início</a>
                     <a href="#funcionalidades" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Funcionalidades</a>
                     <a href="#sobre" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Sobre o Bot</a>
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-300 hover:text-tico-primary transition-colors flex items-center gap-1.5">
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-300 hover:text-Pingo-primary transition-colors flex items-center gap-1.5">
                         <i class="ph-fill ph-discord-logo text-lg"></i> Suporte
                     </a>
                 </nav>
 
                 <!-- Botão CTA Desktop -->
                 <div class="hidden md:flex items-center">
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-tico-primary hover:bg-sky-300 text-tico-dark font-bold text-sm btn-primary-glow flex items-center gap-2">
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-Pingo-primary hover:bg-sky-300 text-Pingo-dark font-bold text-sm btn-primary-glow flex items-center gap-2">
                         <i class="ph-bold ph-plus-circle text-lg"></i>
-                        <span>Adicionar o <span data-bot-name>Tico</span></span>
+                        <span>Adicionar o <span data-bot-name>Pingo</span></span>
                     </a>
                 </div>
 
@@ -177,17 +180,17 @@
         </div>
 
         <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-tico-card border-b border-tico-border px-4 pt-2 pb-6 space-y-3">
-            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-tico-primary">Início</a>
-            <a href="#funcionalidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-tico-primary">Funcionalidades</a>
-            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-tico-primary">Sobre o Bot</a>
-            <div class="pt-3 border-t border-tico-border flex flex-col gap-3">
-                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-tico-primary text-tico-dark font-bold text-center flex items-center justify-center gap-2">
+        <div id="mobile-menu" class="hidden md:hidden bg-Pingo-card border-b border-Pingo-border px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-Pingo-primary">Início</a>
+            <a href="#funcionalidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-Pingo-primary">Funcionalidades</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-Pingo-primary">Sobre o Bot</a>
+            <div class="pt-3 border-t border-Pingo-border flex flex-col gap-3">
+                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-Pingo-primary text-Pingo-dark font-bold text-center flex items-center justify-center gap-2">
                     <i class="ph-bold ph-plus-circle text-xl"></i>
-                    <span>Adicionar o <span data-bot-name>Tico</span></span>
+                    <span>Adicionar o <span data-bot-name>Pingo</span></span>
                 </a>
-                <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-white/5 border border-tico-border text-white font-semibold text-center flex items-center justify-center gap-2">
-                    <i class="ph-fill ph-discord-logo text-xl text-tico-primary"></i>
+                <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-white/5 border border-Pingo-border text-white font-semibold text-center flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-discord-logo text-xl text-Pingo-primary"></i>
                     <span>Servidor de Suporte</span>
                 </a>
             </div>
@@ -200,34 +203,34 @@
     <main>
         <section id="inicio" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 hero-glow overflow-hidden">
             <!-- Elementos decorativos de luz de fundo -->
-            <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-tico-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-Pingo-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
 
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                 
                 <!-- Badge de Status -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tico-card border border-tico-border text-xs sm:text-sm font-medium text-tico-primary mb-8 shadow-lg">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-Pingo-card border border-Pingo-border text-xs sm:text-sm font-medium text-Pingo-primary mb-8 shadow-lg">
                     <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tico-primary opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tico-primary"></span>
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-Pingo-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-Pingo-primary"></span>
                     </span>
                     <span>Assistente Oficial para Comunidades Discord</span>
                 </div>
 
-                <!-- Avatar em Destaque -->
+                <!-- Avatar em Destaque (avatarUrl) -->
                 <div class="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-8 animate-float">
-                    <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-tico-accent to-tico-primary opacity-50 blur-lg"></div>
-                    <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-b from-tico-primary to-tico-border shadow-2xl">
-                        <img data-bot-avatar src="" alt="Avatar Oficial do Tico" class="w-full h-full rounded-full object-cover bg-tico-card" onerror="this.src='https://placehold.co/400x400/0D152B/38BDF8?text=Tico'">
+                    <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-Pingo-accent to-Pingo-primary opacity-50 blur-lg"></div>
+                    <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-b from-Pingo-primary to-Pingo-border shadow-2xl">
+                        <img data-bot-avatar src="./assets/Pingo_logo.png" alt="Avatar Oficial do Pingo" class="w-full h-full rounded-full object-cover bg-Pingo-card" onerror="this.src='https://placehold.co/400x400/0D152B/38BDF8?text=Pingo'">
                     </div>
                     <!-- Selo verificado decorativo -->
-                    <div class="absolute bottom-1 right-1 bg-tico-primary text-tico-dark px-2.5 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 shadow-md border-2 border-tico-dark" title="Bot Oficial">
+                    <div class="absolute bottom-1 right-1 bg-Pingo-primary text-Pingo-dark px-2.5 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 shadow-md border-2 border-Pingo-dark" title="Bot Oficial">
                         <i class="ph-fill ph-check-circle"></i> APP
                     </div>
                 </div>
 
                 <!-- Título Principal -->
                 <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-6">
-                    Conheça o <span data-bot-name class="text-transparent bg-clip-text bg-gradient-to-r from-white via-tico-primary to-sky-400">Tico</span>
+                    Conheça o <span data-bot-name class="text-transparent bg-clip-text bg-gradient-to-r from-white via-Pingo-primary to-sky-400">Pingo</span>
                 </h1>
 
                 <!-- Descrição Curta e Atrativa -->
@@ -237,15 +240,15 @@
 
                 <!-- Botões Principais de Ação -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
-                    <!-- Botão 1: Adicionar o Tico -->
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-primary hover:bg-sky-300 text-tico-dark font-extrabold text-base sm:text-lg btn-primary-glow flex items-center justify-center gap-3">
+                    <!-- Botão 1: Adicionar o Pingo -->
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-primary hover:bg-sky-300 text-Pingo-dark font-extrabold text-base sm:text-lg btn-primary-glow flex items-center justify-center gap-3">
                         <i class="ph-fill ph-discord-logo text-2xl"></i>
-                        <span>Adicionar o <span data-bot-name>Tico</span></span>
+                        <span>Adicionar o <span data-bot-name>Pingo</span></span>
                     </a>
 
                     <!-- Botão 2: Servidor de Suporte -->
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-card hover:bg-slate-800/80 text-white border border-tico-border hover:border-tico-primary/50 font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3">
-                        <i class="ph-bold ph-headset text-xl text-tico-primary"></i>
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-card hover:bg-slate-800/80 text-white border border-Pingo-border hover:border-Pingo-primary/50 font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3">
+                        <i class="ph-bold ph-headset text-xl text-Pingo-primary"></i>
                         <span>Servidor de Suporte</span>
                     </a>
                 </div>
@@ -261,7 +264,7 @@
                 
                 <!-- Cabeçalho da Seção -->
                 <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                    <span class="text-tico-primary font-bold text-sm uppercase tracking-wider">Recursos Completos</span>
+                    <span class="text-Pingo-primary font-bold text-sm uppercase tracking-wider">Recursos Completos</span>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
                         Tudo o que seu servidor precisa em um só lugar
                     </h2>
@@ -274,9 +277,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                     
                     <!-- Categoria 1: Moderação -->
-                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-tico-primary/10 border border-tico-primary/20 flex items-center justify-center text-tico-primary mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-Pingo-primary/10 border border-Pingo-primary/20 flex items-center justify-center text-Pingo-primary mb-6">
                                 <i class="ph-duotone ph-shield-check text-3xl"></i>
                             </div>
                             <h3 class="font-display font-bold text-xl text-white mb-3">Moderação</h3>
@@ -285,14 +288,14 @@
                             </p>
                         </div>
                         <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Banimento, expulsão e mute</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Limpeza rápida de chat</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Registro de advertências</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Banimento, expulsão e mute</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Limpeza rápida de chat</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Registro de advertências</li>
                         </ul>
                     </div>
 
                     <!-- Categoria 2: Diversão -->
-                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
                         <div>
                             <div class="w-14 h-14 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-6">
                                 <i class="ph-duotone ph-game-controller text-3xl"></i>
@@ -303,14 +306,14 @@
                             </p>
                         </div>
                         <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Minigames e desafios</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Manipulação de imagens</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Interações entre membros</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Minigames e desafios</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Manipulação de imagens</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Interações entre membros</li>
                         </ul>
                     </div>
 
                     <!-- Categoria 3: Social -->
-                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
                         <div>
                             <div class="w-14 h-14 rounded-2xl bg-blue-400/10 border border-blue-400/20 flex items-center justify-center text-blue-400 mb-6">
                                 <i class="ph-duotone ph-users-three text-3xl"></i>
@@ -321,14 +324,14 @@
                             </p>
                         </div>
                         <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Perfil de usuário customizado</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Sistema de reputação (+rep)</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Economia e ranking global</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Perfil de usuário customizado</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Sistema de reputação (+rep)</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Economia e ranking global</li>
                         </ul>
                     </div>
 
                     <!-- Categoria 4: Utilidades -->
-                    <div class="bg-tico-card border border-tico-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
+                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
                         <div>
                             <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 mb-6">
                                 <i class="ph-duotone ph-wrench text-3xl"></i>
@@ -339,9 +342,9 @@
                             </p>
                         </div>
                         <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Informações de servidor e avatar</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Sorteios e enquetes rápidas</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-tico-primary"></i> Lembretes e calculadora</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Informações de servidor e avatar</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Sorteios e enquetes rápidas</li>
+                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Lembretes e calculadora</li>
                         </ul>
                     </div>
 
@@ -350,31 +353,31 @@
         </section>
 
         <!-- =====================================================================
-             SEÇÃO DE INFORMAÇÕES SOBRE O TICO
+             SEÇÃO DE INFORMAÇÕES SOBRE O Pingo
              ===================================================================== -->
-        <section id="sobre" class="py-20 lg:py-28 relative bg-gradient-to-b from-transparent via-tico-card/40 to-transparent border-t border-white/5">
+        <section id="sobre" class="py-20 lg:py-28 relative bg-gradient-to-b from-transparent via-Pingo-card/40 to-transparent border-t border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-tico-card border border-tico-border rounded-[2rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden reveal">
+                <div class="bg-Pingo-card border border-Pingo-border rounded-[2rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden reveal">
                     
                     <!-- Brilho sutil interno -->
-                    <div class="absolute -right-24 -top-24 w-80 h-80 bg-tico-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -right-24 -top-24 w-80 h-80 bg-Pingo-primary/10 rounded-full blur-3xl pointer-events-none"></div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
                         
                         <!-- Coluna Esquerda: Texto Principal -->
                         <div class="lg:col-span-6 space-y-6">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tico-primary/10 text-tico-primary text-xs font-bold uppercase tracking-wider">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-Pingo-primary/10 text-Pingo-primary text-xs font-bold uppercase tracking-wider">
                                 <i class="ph-fill ph-sparkle"></i> Sobre o Projeto
                             </div>
                             <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
                                 Feito sob medida para elevar o padrão da sua comunidade
                             </h2>
                             <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                                O <strong data-bot-name class="text-white">Tico</strong> nasceu com a missão de unir desempenho, simplicidade e recursos completos em uma única aplicação, evitando que você precise encher seu servidor com dezenas de bots diferentes.
+                                O <strong data-bot-name class="text-white">Pingo</strong> nasceu com a missão de unir desempenho, simplicidade e recursos completos em uma única aplicação, evitando que você precise encher seu servidor com dezenas de bots diferentes.
                             </p>
                             <div class="pt-2">
-                                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-tico-primary hover:text-sky-300 font-bold text-base group">
-                                    <span>Convidar o <span data-bot-name>Tico</span> agora mesmo</span>
+                                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-Pingo-primary hover:text-sky-300 font-bold text-base group">
+                                    <span>Convidar o <span data-bot-name>Pingo</span> agora mesmo</span>
                                     <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                                 </a>
                             </div>
@@ -384,8 +387,8 @@
                         <div class="lg:col-span-6 space-y-5">
                             
                             <!-- Pilar 1 -->
-                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-tico-dark/60 border border-white/5">
-                                <div class="w-12 h-12 rounded-xl bg-tico-primary/15 text-tico-primary flex items-center justify-center shrink-0">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-Pingo-dark/60 border border-white/5">
+                                <div class="w-12 h-12 rounded-xl bg-Pingo-primary/15 text-Pingo-primary flex items-center justify-center shrink-0">
                                     <i class="ph-duotone ph-users text-2xl"></i>
                                 </div>
                                 <div>
@@ -397,8 +400,8 @@
                             </div>
 
                             <!-- Pilar 2 -->
-                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-tico-dark/60 border border-white/5">
-                                <div class="w-12 h-12 rounded-xl bg-tico-primary/15 text-tico-primary flex items-center justify-center shrink-0">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-Pingo-dark/60 border border-white/5">
+                                <div class="w-12 h-12 rounded-xl bg-Pingo-primary/15 text-Pingo-primary flex items-center justify-center shrink-0">
                                     <i class="ph-duotone ph-arrows-clockwise text-2xl"></i>
                                 </div>
                                 <div>
@@ -410,8 +413,8 @@
                             </div>
 
                             <!-- Pilar 3 -->
-                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-tico-dark/60 border border-white/5">
-                                <div class="w-12 h-12 rounded-xl bg-tico-primary/15 text-tico-primary flex items-center justify-center shrink-0">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-Pingo-dark/60 border border-white/5">
+                                <div class="w-12 h-12 rounded-xl bg-Pingo-primary/15 text-Pingo-primary flex items-center justify-center shrink-0">
                                     <i class="ph-duotone ph-lightning text-2xl"></i>
                                 </div>
                                 <div>
@@ -437,15 +440,15 @@
                     Pronto para transformar seu servidor?
                 </h2>
                 <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto">
-                    Adicione o <span data-bot-name>Tico</span> gratuitamente em poucos cliques e descubra um novo jeito de gerenciar e divertir sua comunidade.
+                    Adicione o <span data-bot-name>Pingo</span> gratuitamente em poucos cliques e descubra um novo jeito de gerenciar e divertir sua comunidade.
                 </p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-primary hover:bg-sky-300 text-tico-dark font-extrabold text-base btn-primary-glow flex items-center justify-center gap-2.5">
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-primary hover:bg-sky-300 text-Pingo-dark font-extrabold text-base btn-primary-glow flex items-center justify-center gap-2.5">
                         <i class="ph-bold ph-plus-circle text-xl"></i>
-                        <span>Adicionar o <span data-bot-name>Tico</span></span>
+                        <span>Adicionar o <span data-bot-name>Pingo</span></span>
                     </a>
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-tico-card hover:bg-slate-800 text-white border border-tico-border font-bold text-base transition-colors flex items-center justify-center gap-2.5">
-                        <i class="ph-fill ph-discord-logo text-xl text-tico-primary"></i>
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-card hover:bg-slate-800 text-white border border-Pingo-border font-bold text-base transition-colors flex items-center justify-center gap-2.5">
+                        <i class="ph-fill ph-discord-logo text-xl text-Pingo-primary"></i>
                         <span>Entrar no Servidor Oficial</span>
                     </a>
                 </div>
@@ -456,15 +459,15 @@
     <!-- =====================================================================
          RODAPÉ PROFISSIONAL
          ===================================================================== -->
-    <footer class="bg-tico-card/80 border-t border-tico-border pt-12 pb-10">
+    <footer class="bg-Pingo-card/80 border-t border-Pingo-border pt-12 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/5">
                 
-                <!-- Logo e Nome -->
+                <!-- Logo (avatarUrl) e Nome -->
                 <div class="flex items-center gap-3">
-                    <img data-bot-avatar src="" alt="Logo Tico" class="w-10 h-10 rounded-full border border-tico-primary/50 object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=T'">
+                    <img data-bot-avatar src="./assets/Pingo_logo.png" alt="Logo Pingo" class="w-10 h-10 rounded-full border border-Pingo-primary/50 object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=P'">
                     <div>
-                        <span data-bot-name class="font-display font-extrabold text-lg text-white block leading-none">Tico</span>
+                        <span data-bot-name class="font-display font-extrabold text-lg text-white block leading-none">Pingo</span>
                         <span class="text-xs text-slate-400">Assistente Multifuncional Discord</span>
                     </div>
                 </div>
@@ -473,10 +476,10 @@
                 <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
                     <a href="#inicio" class="text-slate-400 hover:text-white transition-colors">Início</a>
                     <a href="#funcionalidades" class="text-slate-400 hover:text-white transition-colors">Funcionalidades</a>
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="text-tico-primary hover:text-sky-300 transition-colors flex items-center gap-1.5">
+                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="text-Pingo-primary hover:text-sky-300 transition-colors flex items-center gap-1.5">
                         <i class="ph-bold ph-plus-circle"></i> Adicionar Bot
                     </a>
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-tico-primary transition-colors flex items-center gap-1.5">
+                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-Pingo-primary transition-colors flex items-center gap-1.5">
                         <i class="ph-fill ph-discord-logo"></i> Servidor Oficial
                     </a>
                 </div>
@@ -485,94 +488,102 @@
             <!-- Direitos Autorais e Mensagem -->
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
                 <p>
-                    &copy; <span id="current-year"></span> <span data-bot-name class="text-slate-200 font-semibold">Tico</span>. Todos os direitos reservados.
+                    &copy; <span id="current-year"></span> <span data-bot-name class="text-slate-200 font-semibold">Pingo</span>. Todos os direitos reservados.
                 </p>
                 <p class="flex items-center gap-1.5 text-slate-300">
-                    Desenvolvido com dedicação para a comunidade Discord. <i class="ph-fill ph-heart text-tico-primary"></i>
+                    Desenvolvido com <i class="ph-fill ph-heart text-Pingo-primary"></i> para comunidades do Discord.
                 </p>
             </div>
         </div>
     </footer>
 
     <!-- =====================================================================
-         LÓGICA JAVASCRIPT (APLICAÇÃO DAS CONFIGURAÇÕES E INTERATIVIDADE)
+         SCRIPTS DE INICIALIZAÇÃO E INTERATIVIDADE
          ===================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Definir o ano atual no rodapé
-            const yearEl = document.getElementById('current-year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-            // 2. Aplicar Nome do Bot em toda a página
-            document.title = `${BOT_CONFIG.nome} — Seu Assistente Multifuncional para Discord`;
+            // 1. Atualiza dinamicamente todos os nomes do bot na página
             document.querySelectorAll('[data-bot-name]').forEach(el => {
                 el.textContent = BOT_CONFIG.nome;
             });
 
-            // 3. Aplicar Descrição
-            const descEl = document.getElementById('hero-description');
-            if (descEl && BOT_CONFIG.descricaoCurta) {
-                descEl.textContent = BOT_CONFIG.descricaoCurta;
+            // 2. Atualiza o título da página e o favicon (ícone da aba) usando o avatarUrl
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle) {
+                pageTitle.textContent = `${BOT_CONFIG.nome} — Seu Assistente Multifuncional para Discord`;
             }
 
-            // 4. Aplicar Avatar do Bot
+            const favicon = document.getElementById('site-favicon');
+            if (favicon && BOT_CONFIG.avatarUrl) {
+                favicon.href = BOT_CONFIG.avatarUrl;
+            }
+
+            // 3. Atualiza todas as imagens de avatar/logo (cabeçalho, hero e rodapé) com avatarUrl
             document.querySelectorAll('[data-bot-avatar]').forEach(img => {
                 img.src = BOT_CONFIG.avatarUrl;
-                img.alt = `Avatar oficial do bot ${BOT_CONFIG.nome}`;
+                img.alt = `Logo ${BOT_CONFIG.nome}`;
             });
 
-            // 5. Configurar Link de Convite OAuth2
-            // Se linkConviteOAuth2 estiver preenchido, usa ele. Caso contrário, monta automaticamente usando o botId.
-            let oauthUrl = BOT_CONFIG.linkConviteOAuth2.trim();
-            if (!oauthUrl) {
-                oauthUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(BOT_CONFIG.botId)}&permissions=${encodeURIComponent(BOT_CONFIG.permissoes)}&scope=bot%20applications.commands`;
+            // 4. Atualiza a descrição curta na seção principal
+            const heroDesc = document.getElementById('hero-description');
+            if (heroDesc && BOT_CONFIG.descricaoCurta) {
+                heroDesc.textContent = BOT_CONFIG.descricaoCurta;
             }
 
+            // 5. Configura os links de convite OAuth2 e Servidor de Suporte
+            const inviteUrl = BOT_CONFIG.linkConviteOAuth2 && BOT_CONFIG.linkConviteOAuth2.trim() !== ""
+                ? BOT_CONFIG.linkConviteOAuth2
+                : `https://discord.com/oauth2/authorize?client_id=${BOT_CONFIG.botId}&permissions=${BOT_CONFIG.permissoes}&integration_type=0&scope=bot`;
+
             document.querySelectorAll('[data-link-convite]').forEach(link => {
-                link.href = oauthUrl;
+                link.href = inviteUrl;
             });
 
-            // 6. Configurar Link do Servidor de Suporte
             document.querySelectorAll('[data-link-suporte]').forEach(link => {
                 link.href = BOT_CONFIG.linkServidorSuporte;
             });
 
-            // 7. Controle do Menu Mobile
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileIcon = document.getElementById('mobile-menu-icon');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
-
-            function toggleMenu() {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                if (isHidden) {
-                    mobileMenu.classList.remove('hidden');
-                    mobileIcon.classList.replace('ph-list', 'ph-x');
-                } else {
-                    mobileMenu.classList.add('hidden');
-                    mobileIcon.classList.replace('ph-x', 'ph-list');
-                }
+            // 6. Atualiza o ano atual no rodapé
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
             }
 
-            mobileBtn.addEventListener('click', toggleMenu);
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                    mobileIcon.classList.replace('ph-x', 'ph-list');
-                });
-            });
+            // 7. Controle do Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
 
-            // 8. Animação suave de aparição ao rolar (Intersection Observer)
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    if (mobileMenuIcon) {
+                        mobileMenuIcon.className = isHidden ? 'ph ph-list text-2xl' : 'ph ph-x text-2xl';
+                    }
+                });
+
+                // Fecha o menu ao clicar em um link
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        if (mobileMenuIcon) {
+                            mobileMenuIcon.className = 'ph ph-list text-2xl';
+                        }
+                    });
+                });
+            }
+
+            // 8. Animação suave de entrada ao rolar a página (Scroll Reveal)
             const revealElements = document.querySelectorAll('.reveal');
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
-                        revealObserver.unobserve(entry.target);
                     }
                 });
             }, {
-                threshold: 0.12
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
             });
 
             revealElements.forEach(el => revealObserver.observe(el));
