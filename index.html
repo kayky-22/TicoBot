@@ -161,8 +161,9 @@
          * - "administracao"
          */
         const PINGO_COMMANDS = [
-            
-            // MODELO DE EXEMPLO (Remova as barras de comentário para ativar ou adicione os seus):
+            // =================================================================
+            // MODERAÇÃO
+            // =================================================================
             {
                 name: "ban",
                 category: "moderacao",
@@ -637,7 +638,6 @@
                 ],
                 examples: ["/economia-remover @Membro 500", "!!economia-remover @Membro 500"]
             }
-            
         ];
     </script>
 
@@ -655,7 +655,7 @@
                 <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="flex items-center gap-3 group focus:outline-none">
                     <div class="relative">
                         <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-sky-400 rounded-full blur opacity-40 group-hover:opacity-80 transition duration-300"></div>
-                        <img data-config="avatar" src="https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO" alt="Avatar do Pingo" onerror="this.src='https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'" class="relative w-10 h-10 rounded-full object-cover border-2 border-blue-500/50">
+                        <img data-config="avatar" src="./assets/pingo.png" alt="Avatar do Pingo" onerror="handleAvatarError(this)" class="relative w-10 h-10 rounded-full object-cover border-2 border-blue-500/50">
                     </div>
                     <div class="flex items-center gap-2">
                         <span data-config="botName" class="text-xl font-extrabold tracking-tight text-white group-hover:text-sky-400 transition-colors">Pingo</span>
@@ -777,9 +777,9 @@
                                 <div class="relative p-2 rounded-full bg-gradient-to-b from-blue-500/40 to-slate-800/60 border border-blue-400/30 shadow-2xl">
                                     <img 
                                         data-config="avatar" 
-                                        src="https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO" 
+                                        src="./assets/pingo.png" 
                                         alt="Foto de perfil oficial do bot Pingo" 
-                                        onerror="this.src='https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'"
+                                        onerror="handleAvatarError(this)"
                                         class="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full object-cover shadow-inner bg-slate-900"
                                     >
                                 </div>
@@ -1243,7 +1243,7 @@
                 <!-- Coluna Marca e Descrição -->
                 <div class="md:col-span-5 space-y-4">
                     <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="inline-flex items-center gap-3 group">
-                        <img data-config="avatar" src="https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO" alt="Logo Pingo" onerror="this.src='https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'" class="w-9 h-9 rounded-full object-cover border border-blue-500/40">
+                        <img data-config="avatar" src="./assets/pingo.png" alt="Logo Pingo" onerror="handleAvatarError(this)" class="w-9 h-9 rounded-full object-cover border border-blue-500/40">
                         <span data-config="botName" class="text-xl font-extrabold text-white group-hover:text-sky-400 transition-colors">Pingo</span>
                     </a>
                     <p data-config="footerDescription" class="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -1628,6 +1628,27 @@
             showToast(`Comando copiado: ${text}`);
         }
 
+        /**
+         * Fallback inteligente para carregar o avatar da pasta assets em diferentes extensões/nomes
+         */
+        function handleAvatarError(img) {
+            const fallbacks = [
+                './assets/pingo.png',
+                './assets/pingo.jpg',
+                './assets/pingo.jpeg',
+                './assets/pingo.webp',
+                './assets/avatar.png',
+                './assets/avatar.jpg',
+                './assets/logo.png',
+                'https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'
+            ];
+            const step = parseInt(img.dataset.fallbackStep || '0', 10);
+            if (step < fallbacks.length) {
+                img.dataset.fallbackStep = step + 1;
+                img.src = fallbacks[step];
+            }
+        }
+
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -1685,4 +1706,4 @@
         });
     </script>
 </body>
-</htm
+</html>
