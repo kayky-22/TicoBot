@@ -3,40 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Pingo — Seu Assistente Multifuncional para Discord</title>
-    <meta name="description" content="Transforme seu servidor Discord com o Pingo. Moderação inteligente, comandos de diversão, sistema social e utilidades essenciais.">
-    
-    <!-- Favicon dinâmico (será atualizado automaticamente com o avatarUrl) -->
-    <link id="site-favicon" rel="icon" type="image/png" href="./assets/Pingo_logo.png">
+    <title>Pingo — O Bot Completo para o seu Servidor Discord</title>
+    <meta name="description" content="Pingo é um bot multifuncional para Discord com sistemas avançados de moderação, economia, diversão e informações para elevar o nível da sua comunidade.">
+    <meta name="theme-color" content="#0B1120">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Google Fonts: Inter e JetBrains Mono (para comandos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    
-    <!-- Phosphor Icons (Ícones Modernos) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Configuração Personalizada do Tailwind -->
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração do Tailwind com Tokens Personalizáveis -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        Pingo: {
-                            dark: '#060B19',       // Azul muito escuro (Fundo principal)
-                            card: '#0D152B',       // Azul escuro para cartões
-                            border: '#1B284A',     // Borda sutil azulada
-                            primary: '#38BDF8',    // Azul-claro vibrante (Sky 400)
-                            accent: '#0284C7',     // Azul médio para hover (Sky 600)
-                            glow: 'rgba(56, 189, 248, 0.25)'
+                        pingo: {
+                            dark: 'var(--color-bg-dark, #070B14)',
+                            card: 'var(--color-bg-card, #0F172A)',
+                            border: 'var(--color-border, #1E293B)',
+                            primary: 'var(--color-primary, #2563EB)',
+                            primaryHover: 'var(--color-primary-hover, #1D4ED8)',
+                            accent: 'var(--color-accent, #38BDF8)',
                         }
                     },
                     animation: {
@@ -46,7 +44,7 @@
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' },
+                            '50%': { transform: 'translateY(-10px)' },
                         }
                     }
                 }
@@ -55,539 +53,1636 @@
     </script>
 
     <style>
-        /* Estilos de iluminação e efeitos personalizados */
+        :root {
+            --color-bg-dark: #070B14;
+            --color-bg-card: #0F172A;
+            --color-border: #1E293B;
+            --color-primary: #2563EB;
+            --color-primary-hover: #1D4ED8;
+            --color-accent: #38BDF8;
+        }
+
         body {
-            background-color: #060B19;
+            background-color: var(--color-bg-dark);
             color: #F8FAFC;
             overflow-x: hidden;
         }
 
-        .hero-glow {
-            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 75%);
+        /* Efeito de grade sutil no fundo */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
         }
 
-        .glass-nav {
-            background: rgba(6, 11, 25, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        /* Transição suave entre subpáginas */
+        .page-view {
+            animation: fadeIn 0.3s ease-out forwards;
         }
 
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .card-hover:hover {
-            transform: translateY(-6px);
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2);
+        /* Scrollbar estilizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-
-        .btn-primary-glow {
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
-            transition: all 0.25s ease;
+        ::-webkit-scrollbar-track {
+            background: #070B14;
         }
-
-        .btn-primary-glow:hover {
-            box-shadow: 0 0 35px rgba(56, 189, 248, 0.6);
-            transform: translateY(-2px);
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
         }
-
-        /* Animação de entrada ao rolar a página */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.7s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-Pingo-primary selection:text-Pingo-dark">
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white bg-grid-pattern">
 
-    <!-- =====================================================================
-         CONFIGURAÇÃO DO BOT (EDITE APENAS AQUI PARA PERSONALIZAR TUDO NO SITE)
-         ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- 1. ARQUIVO DE CONFIGURAÇÃO CENTRALIZADO (EDITE APENAS AQUI)           -->
+    <!-- ===================================================================== -->
     <script>
-        const BOT_CONFIG = {
-            // Nome do seu bot
-            nome: "Pingo",
+        const PINGO_CONFIG = {
+            // Identidade Básica
+            botName: "Pingo",
+            tagline: "O bot completo para elevar o nível do seu servidor Discord.",
+            shortDescription: "Moderação eficiente, sistema de economia dinâmico, comandos de diversão e informações detalhadas em um só lugar — rápido, estável e fácil de configurar.",
+            footerDescription: "Transformando comunidades no Discord com ferramentas modernas de moderação, economia, entretenimento e utilidades.",
             
-            // ID da aplicação do bot no Discord Developer Portal (usado para gerar o link OAuth2 caso o link direto não seja preenchido)
-            botId: "1571160474161250374",
+            // Foto de Perfil Oficial (Substitua pelo link direto da imagem ou caminho local ex: "./assets/pingo-avatar.png")
+            // Dica: Você pode pegar o link direto da foto do seu bot no Discord Developer Portal ou hospedar na pasta do projeto.
+            avatarUrl: "./assets/pingo-logo.png",
             
-            // Permissões padrão caso o link seja gerado automaticamente (8 = Administrador, ou calcule no Developer Portal)
-            permissoes: "1101931858966",
+            // Links Oficiais
+            // Cole aqui o link OAuth2 gerado no Discord Developer Portal
+            inviteUrl: "https://discord.com/oauth2/authorize?client_id=1571160474161250374&permissions=1101931858966&integration_type=0&scope=bot",
+            supportServerUrl: "https://discord.gg/cGZjd6Umwx",
+            contactEmail: "kayky.segundo2026@gmail.com",
+            
+            // Prefixos do Bot
+            slashPrefix: "/",
+            textPrefix: "!!",
+            
+            // Informações Legais e Rodapé
+            documentsLastUpdated: "13/12/2026",
+            copyrightYear: "2026",
 
-            // Link de convite OAuth2 direto (Deixe vazio "" para usar o botId automaticamente, ou cole seu link completo aqui)
-            linkConviteOAuth2: "https://discord.com/oauth2/authorize?client_id=1571160474161250374&permissions=1101931858966&integration_type=0&scope=bot",
-
-            // Link permanente do seu servidor oficial de suporte no Discord
-            linkServidorSuporte: "https://discord.gg/cdJTX7epsj",
-
-            // URL da imagem/avatar do bot (usada no logo do topo, avatar principal, rodapé e ícone da aba)
-            avatarUrl: "./assets/Pingo_logo.png",
-
-            // Descrição curta exibida na seção principal
-            descricaoCurta: "O Pingo é um bot multifuncional desenvolvido para tornar seu servidor do Discord mais organizado, divertido e fácil de administrar."
+            // Paleta de Cores Principais (Hexadecimal)
+            themeColors: {
+                bgDark: "#070B14",       // Fundo principal (Azul muito escuro)
+                bgCard: "#0F172A",       // Fundo dos cards (Azul escuro)
+                border: "#1E293B",       // Bordas sutis
+                primary: "#2563EB",      // Azul principal (Botões e destaques)
+                primaryHover: "#1D4ED8", // Azul ao passar o mouse
+                accent: "#38BDF8"        // Azul claro (Brilhos e ícones)
+            }
         };
+
+        /**
+         * =====================================================================
+         * 2. CATÁLOGO DE COMANDOS (PREENCHA AQUI COM OS COMANDOS REAIS DO PINGO)
+         * =====================================================================
+         * Não há comandos inventados abaixo. Quando você tiver os comandos reais
+         * do Pingo, basta copiá-los para dentro do array `PINGO_COMMANDS` seguindo
+         * o modelo comentado logo abaixo!
+         * 
+         * Categorias válidas:
+         * - "moderacao"
+         * - "economia"
+         * - "diversao"
+         * - "informacoes"
+         * - "administracao"
+         */
+        const PINGO_COMMANDS = [
+            
+            // MODELO DE EXEMPLO (Remova as barras de comentário para ativar ou adicione os seus):
+            {
+                name: "ban",
+                category: "moderacao",
+                description: "Bane um membro do servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que será banido" },
+                    { name: "motivo", required: false, desc: "Motivo do banimento" }
+                ],
+                examples: ["/ban @Membro", "!!ban @Membro"]
+            },
+            {
+                name: "clear",
+                category: "moderacao",
+                description: "Apaga uma quantidade de mensagens do canal.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "amount", required: true, desc: "Quantidade de mensagens a apagar" }
+                ],
+                examples: ["/clear amount: 20", "!!clear 20"]
+            },
+            {
+                name: "kick",
+                category: "moderacao",
+                description: "Expulsa um membro do servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que será expulso" },
+                    { name: "motivo", required: false, desc: "Motivo da expulsão" }
+                ],
+                examples: ["/kick @Membro", "!!kick @Membro"]
+            },
+            {
+                name: "mute",
+                category: "moderacao",
+                description: "Silencia temporariamente um membro (Timeout).",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro a ser silenciado" },
+                    { name: "duração", required: true, desc: "Tempo de silenciamento" },
+                    { name: "motivo", required: false, desc: "Motivo do silenciamento" }
+                ],
+                examples: ["/mute @Membro 10m", "!!mute @Membro 10m"]
+            },
+            {
+                name: "unban",
+                category: "moderacao",
+                description: "Remove o banimento de um usuário pelo ID.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "id", required: true, desc: "ID do usuário banido" }
+                ],
+                examples: ["/unban 123456789012345678", "!!unban 123456789012345678"]
+            },
+            {
+                name: "unmute",
+                category: "moderacao",
+                description: "Retira o silêncio de um membro.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que terá o silêncio removido" }
+                ],
+                examples: ["/unmute @Membro", "!!unmute @Membro"]
+            },
+            {
+                name: "warn",
+                category: "moderacao",
+                description: "Aplica uma advertência a um membro.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro advertido" },
+                    { name: "motivo", required: false, desc: "Motivo da advertência" }
+                ],
+                examples: ["/warn @Membro", "!!warn @Membro"]
+            },
+
+            // =================================================================
+            // ECONOMIA
+            // =================================================================
+            {
+                name: "abrir-caixa",
+                category: "economia",
+                description: "Abra uma caixa surpresa e receba gotas aleatórias.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/abrir-caixa", "!!abrir-caixa"]
+            },
+            {
+                name: "comprar",
+                category: "economia",
+                description: "Compre um item na loja usando gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "item", required: true, desc: "Nome ou ID do item da loja" }
+                ],
+                examples: ["/comprar vara-de-pesca", "!!comprar vara-de-pesca"]
+            },
+            {
+                name: "depositar",
+                category: "economia",
+                description: "Deposite gotas da carteira no banco.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "quantia", required: true, desc: "Quantidade de gotas para depositar" }
+                ],
+                examples: ["/depositar 500", "!!depositar 500"]
+            },
+            {
+                name: "diario",
+                category: "economia",
+                description: "Resgate sua recompensa diária de gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/diario", "!!diario"]
+            },
+            {
+                name: "extrato",
+                category: "economia",
+                description: "Consulte suas últimas movimentações de gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/extrato", "!!extrato"]
+            },
+            {
+                name: "inventario",
+                category: "economia",
+                description: "Mostra os itens que você ou outro membro possui.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: false, desc: "Membro para consultar o inventário" }
+                ],
+                examples: ["/inventario", "!!inventario @Membro"]
+            },
+            {
+                name: "loja",
+                category: "economia",
+                description: "Veja os itens disponíveis para comprar.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/loja", "!!loja"]
+            },
+            {
+                name: "minerar",
+                category: "economia",
+                description: "Minere recursos para ganhar gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/minerar", "!!minerar"]
+            },
+            {
+                name: "pescar",
+                category: "economia",
+                description: "Pesque e ganhe gotas. Precisa de uma vara de pesca.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/pescar", "!!pescar"]
+            },
+            {
+                name: "rankgotas",
+                category: "economia",
+                description: "Mostra os membros mais ricos deste servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/rankgotas", "!!rankgotas"]
+            },
+            {
+                name: "sacar",
+                category: "economia",
+                description: "Retire gotas do banco para a carteira.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "quantia", required: true, desc: "Quantidade de gotas para sacar" }
+                ],
+                examples: ["/sacar 250", "!!sacar 250"]
+            },
+            {
+                name: "saldo",
+                category: "economia",
+                description: "Mostra sua carteira e seu banco de gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: false, desc: "Membro para ver o saldo" }
+                ],
+                examples: ["/saldo", "!!saldo @Membro"]
+            },
+            {
+                name: "semanal",
+                category: "economia",
+                description: "Resgate sua recompensa semanal de gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/semanal", "!!semanal"]
+            },
+            {
+                name: "trabalhar",
+                category: "economia",
+                description: "Trabalhe para ganhar gotas (1 hora de intervalo).",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/trabalhar", "!!trabalhar"]
+            },
+            {
+                name: "transferir",
+                category: "economia",
+                description: "Transfira gotas da sua carteira para outro membro.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Quem vai receber as gotas" },
+                    { name: "quantia", required: true, desc: "Valor a transferir" }
+                ],
+                examples: ["/transferir @Membro 100", "!!transferir @Membro 100"]
+            },
+            {
+                name: "vender",
+                category: "economia",
+                description: "Venda itens do seu inventário por gotas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "item", required: true, desc: "Item que deseja vender" }
+                ],
+                examples: ["/vender peixe", "!!vender peixe"]
+            },
+
+            // =================================================================
+            // DIVERSÃO
+            // =================================================================
+            {
+                name: "abraçar",
+                category: "diversao",
+                description: "Dá um abraço virtual em alguém.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "member", required: true, desc: "Membro que vai receber o abraço" }
+                ],
+                examples: ["/abraçar @Membro", "!!abraçar @Membro"]
+            },
+            {
+                name: "beijar",
+                category: "diversao",
+                description: "Manda um beijo fictício para alguém.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que vai receber o beijo" }
+                ],
+                examples: ["/beijar @Membro", "!!beijar @Membro"]
+            },
+            {
+                name: "cancelar",
+                category: "diversao",
+                description: "Aplica um cancelamento fictício em alguém.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro alvo" }
+                ],
+                examples: ["/cancelar @Membro", "!!cancelar @Membro"]
+            },
+            {
+                name: "casar",
+                category: "diversao",
+                description: "Pede alguém do servidor em casamento.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Pessoa que você deseja pedir em casamento" }
+                ],
+                examples: ["/casar @Membro", "!!casar @Membro"]
+            },
+            {
+                name: "coinflip",
+                category: "diversao",
+                description: "Joga uma moeda para cima (Cara ou Coroa).",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/coinflip", "!!coinflip"]
+            },
+            {
+                name: "dado",
+                category: "diversao",
+                description: "Lança um dado com a quantidade de lados desejada.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "lados", required: false, desc: "Número de lados do dado" }
+                ],
+                examples: ["/dado 20", "!!dado 6"]
+            },
+            {
+                name: "divorciar",
+                category: "diversao",
+                description: "Encerra o seu casamento atual neste servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/divorciar", "!!divorciar"]
+            },
+            {
+                name: "elogio",
+                category: "diversao",
+                description: "Envia um elogio aleatório para alguém.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que receberá o elogio" }
+                ],
+                examples: ["/elogio @Membro", "!!elogio @Membro"]
+            },
+            {
+                name: "piada",
+                category: "diversao",
+                description: "Conta uma piada aleatória.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [],
+                examples: ["/piada", "!!piada"]
+            },
+            {
+                name: "rep",
+                category: "diversao",
+                description: "Dá um ponto de reputação para alguém.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que ganhará reputação" }
+                ],
+                examples: ["/rep @Membro", "!!rep @Membro"]
+            },
+            {
+                name: "ship",
+                category: "diversao",
+                description: "Calcula a compatibilidade entre duas pessoas.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "pessoa1", required: true, desc: "Primeira pessoa" },
+                    { name: "pessoa2", required: false, desc: "Segunda pessoa" }
+                ],
+                examples: ["/ship @Membro1 @Membro2", "!!ship @Membro1 @Membro2"]
+            },
+            {
+                name: "sorte",
+                category: "diversao",
+                description: "Mede a sua sorte ou a de outro membro hoje.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: false, desc: "Membro opcional" }
+                ],
+                examples: ["/sorte", "!!sorte @Membro"]
+            },
+            {
+                name: "zoar",
+                category: "diversao",
+                description: "Faz uma zoação leve com alguém.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro alvo" }
+                ],
+                examples: ["/zoar @Membro", "!!zoar @Membro"]
+            },
+
+            // =================================================================
+            // INFORMAÇÕES
+            // =================================================================
+            {
+                name: "casamento",
+                category: "informacoes",
+                description: "Mostra o status de casamento de um membro no servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: false, desc: "Membro para verificar o status" }
+                ],
+                examples: ["/casamento", "!!casamento @Membro"]
+            },
+            {
+                name: "warns",
+                category: "informacoes",
+                description: "Consulta as advertências de um membro.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro para consultar advertências" }
+                ],
+                examples: ["/warns @Membro", "!!warns @Membro"]
+            },
+
+            // =================================================================
+            // ADMINISTRAÇÃO E CONFIGURAÇÃO
+            // =================================================================
+            {
+                name: "configurar-boasvindas",
+                category: "administracao",
+                description: "Define ou desativa o canal de boas-vindas deste servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "canal", required: false, desc: "Canal de boas-vindas" }
+                ],
+                examples: ["/configurar-boasvindas #boas-vindas", "!!configurar-boasvindas #boas-vindas"]
+            },
+            {
+                name: "configurar-logs",
+                category: "administracao",
+                description: "Define o canal privado de logs de moderação deste servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "canal", required: true, desc: "Canal privado de logs" }
+                ],
+                examples: ["/configurar-logs #logs", "!!configurar-logs #logs"]
+            },
+            {
+                name: "configurar-mural",
+                category: "administracao",
+                description: "Define o canal do Mural da Vergonha para punições neste servidor.",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "canal", required: true, desc: "Canal do Mural da Vergonha" }
+                ],
+                examples: ["/configurar-mural #mural", "!!configurar-mural #mural"]
+            },
+            {
+                name: "economia-dar",
+                category: "administracao",
+                description: "Adiciona gotas na carteira de um membro (administradores).",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que receberá as gotas" },
+                    { name: "quantia", required: true, desc: "Quantidade de gotas" }
+                ],
+                examples: ["/economia-dar @Membro 1000", "!!economia-dar @Membro 1000"]
+            },
+            {
+                name: "economia-remover",
+                category: "administracao",
+                description: "Remove gotas da carteira de um membro (administradores).",
+                hasSlash: true,
+                hasPrefix: true,
+                parameters: [
+                    { name: "membro", required: true, desc: "Membro que perderá as gotas" },
+                    { name: "quantia", required: true, desc: "Quantidade de gotas" }
+                ],
+                examples: ["/economia-remover @Membro 500", "!!economia-remover @Membro 500"]
+            }
+            
+        ];
     </script>
 
-    <!-- =====================================================================
-         CABEÇALHO / NAVEGAÇÃO
-         ===================================================================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <!-- Toast de Notificação (Substitui alert() de forma moderna) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR (FIXA E RESPONSIVA)                       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#070B14]/85 border-b border-slate-800/80 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+            <div class="flex items-center justify-between h-16 md:h-20">
                 
-                <!-- Logo (avatarUrl) e Nome do Site -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-Pingo-primary/60 group-hover:border-Pingo-primary transition-colors shadow-md shadow-Pingo-primary/10 shrink-0">
-                        <img data-bot-avatar src="./assets/Pingo_logo.png" alt="Logo Pingo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=P'">
+                <!-- Logo + Nome do Bot -->
+                <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-sky-400 rounded-full blur opacity-40 group-hover:opacity-80 transition duration-300"></div>
+                        <img data-config="avatar" src="https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO" alt="Avatar do Pingo" onerror="this.src='https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'" class="relative w-10 h-10 rounded-full object-cover border-2 border-blue-500/50">
                     </div>
-                    <span data-bot-name class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-Pingo-primary transition-colors">
-                        Pingo
-                    </span>
+                    <div class="flex items-center gap-2">
+                        <span data-config="botName" class="text-xl font-extrabold tracking-tight text-white group-hover:text-sky-400 transition-colors">Pingo</span>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-500/15 text-sky-400 border border-blue-500/30">
+                            APP
+                        </span>
+                    </div>
                 </a>
 
                 <!-- Menu Desktop -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Início</a>
-                    <a href="#funcionalidades" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Funcionalidades</a>
-                    <a href="#sobre" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Sobre o Bot</a>
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-300 hover:text-Pingo-primary transition-colors flex items-center gap-1.5">
-                        <i class="ph-fill ph-discord-logo text-lg"></i> Suporte
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navegação Principal">
+                    <a href="#inicio" data-nav="inicio" onclick="navigateTo('inicio'); return false;" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-white bg-slate-800/70">
+                        Início
+                    </a>
+                    <a href="#comandos" data-nav="comandos" onclick="navigateTo('comandos'); return false;" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/40">
+                        Comandos
+                    </a>
+                    <a href="#termos" data-nav="termos" onclick="navigateTo('termos'); return false;" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/40">
+                        Termos de Serviço
+                    </a>
+                    <a href="#privacidade" data-nav="privacidade" onclick="navigateTo('privacidade'); return false;" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/40">
+                        Política de Privacidade
                     </a>
                 </nav>
 
-                <!-- Botão CTA Desktop -->
-                <div class="hidden md:flex items-center">
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-Pingo-primary hover:bg-sky-300 text-Pingo-dark font-bold text-sm btn-primary-glow flex items-center gap-2">
-                        <i class="ph-bold ph-plus-circle text-lg"></i>
-                        <span>Adicionar o <span data-bot-name>Pingo</span></span>
+                <!-- Botão CTA Rápido Desktop + Botão Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a data-config="inviteLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/40 transition-all duration-200 transform hover:-translate-y-0.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Adicionar</span>
                     </a>
-                </div>
 
-                <!-- Botão Menu Mobile -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
-                        <i id="mobile-menu-icon" class="ph ph-list text-2xl"></i>
+                    <!-- Botão Hambúrguer Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-slate-800 transition-colors">
+                        <i id="mobile-menu-icon" data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-Pingo-card border-b border-Pingo-border px-4 pt-2 pb-6 space-y-3">
-            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-Pingo-primary">Início</a>
-            <a href="#funcionalidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-Pingo-primary">Funcionalidades</a>
-            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-Pingo-primary">Sobre o Bot</a>
-            <div class="pt-3 border-t border-Pingo-border flex flex-col gap-3">
-                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-Pingo-primary text-Pingo-dark font-bold text-center flex items-center justify-center gap-2">
-                    <i class="ph-bold ph-plus-circle text-xl"></i>
-                    <span>Adicionar o <span data-bot-name>Pingo</span></span>
-                </a>
-                <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-white/5 border border-Pingo-border text-white font-semibold text-center flex items-center justify-center gap-2">
-                    <i class="ph-fill ph-discord-logo text-xl text-Pingo-primary"></i>
-                    <span>Servidor de Suporte</span>
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-[#070B14]/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+            <a href="#inicio" data-nav-mobile="inicio" onclick="navigateTo('inicio'); closeMobileMenu(); return false;" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white bg-blue-600/15 border border-blue-500/30">
+                Início
+            </a>
+            <a href="#comandos" data-nav-mobile="comandos" onclick="navigateTo('comandos'); closeMobileMenu(); return false;" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/50">
+                Comandos
+            </a>
+            <a href="#termos" data-nav-mobile="termos" onclick="navigateTo('termos'); closeMobileMenu(); return false;" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/50">
+                Termos de Serviço
+            </a>
+            <a href="#privacidade" data-nav-mobile="privacidade" onclick="navigateTo('privacidade'); closeMobileMenu(); return false;" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800/50">
+                Política de Privacidade
+            </a>
+            <div class="pt-2">
+                <a data-config="inviteLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 transition-all">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    <span>Adicionar ao Discord</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- =====================================================================
-         SEÇÃO PRINCIPAL (HERO SECTION)
-         ===================================================================== -->
-    <main>
-        <section id="inicio" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 hero-glow overflow-hidden">
-            <!-- Elementos decorativos de luz de fundo -->
-            <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-Pingo-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- ===================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL (SISTEMA DE PÁGINAS DINÂMICAS)                     -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow">
 
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                
-                <!-- Badge de Status -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-Pingo-card border border-Pingo-border text-xs sm:text-sm font-medium text-Pingo-primary mb-8 shadow-lg">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-Pingo-primary opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-Pingo-primary"></span>
-                    </span>
-                    <span>Assistente Oficial para Comunidades Discord</span>
-                </div>
+        <!-- ================================================================= -->
+        <!-- PÁGINA 1: INÍCIO (HOME)                                           -->
+        <!-- ================================================================= -->
+        <section id="page-inicio" class="page-view">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28">
+                <!-- Luzes de fundo decorativas (Glow Azul) -->
+                <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-blue-600/15 blur-[130px] rounded-full"></div>
 
-                <!-- Avatar em Destaque (avatarUrl) -->
-                <div class="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-8 animate-float">
-                    <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-Pingo-accent to-Pingo-primary opacity-50 blur-lg"></div>
-                    <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-b from-Pingo-primary to-Pingo-border shadow-2xl">
-                        <img data-bot-avatar src="./assets/Pingo_logo.png" alt="Avatar Oficial do Pingo" class="w-full h-full rounded-full object-cover bg-Pingo-card" onerror="this.src='https://placehold.co/400x400/0D152B/38BDF8?text=Pingo'">
-                    </div>
-                    <!-- Selo verificado decorativo -->
-                    <div class="absolute bottom-1 right-1 bg-Pingo-primary text-Pingo-dark px-2.5 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 shadow-md border-2 border-Pingo-dark" title="Bot Oficial">
-                        <i class="ph-fill ph-check-circle"></i> APP
-                    </div>
-                </div>
-
-                <!-- Título Principal -->
-                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-6">
-                    Conheça o <span data-bot-name class="text-transparent bg-clip-text bg-gradient-to-r from-white via-Pingo-primary to-sky-400">Pingo</span>
-                </h1>
-
-                <!-- Descrição Curta e Atrativa -->
-                <p id="hero-description" class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10">
-                    O assistente multifuncional definitivo para o seu servidor Discord. Eleve o nível da sua comunidade com moderação inteligente, diversão interativa, sistema social e utilidades práticas.
-                </p>
-
-                <!-- Botões Principais de Ação -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
-                    <!-- Botão 1: Adicionar o Pingo -->
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-primary hover:bg-sky-300 text-Pingo-dark font-extrabold text-base sm:text-lg btn-primary-glow flex items-center justify-center gap-3">
-                        <i class="ph-fill ph-discord-logo text-2xl"></i>
-                        <span>Adicionar o <span data-bot-name>Pingo</span></span>
-                    </a>
-
-                    <!-- Botão 2: Servidor de Suporte -->
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-card hover:bg-slate-800/80 text-white border border-Pingo-border hover:border-Pingo-primary/50 font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3">
-                        <i class="ph-bold ph-headset text-xl text-Pingo-primary"></i>
-                        <span>Servidor de Suporte</span>
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SEÇÃO DE FUNCIONALIDADES
-             ===================================================================== -->
-        <section id="funcionalidades" class="py-20 lg:py-28 relative border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Cabeçalho da Seção -->
-                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                    <span class="text-Pingo-primary font-bold text-sm uppercase tracking-wider">Recursos Completos</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
-                        Tudo o que seu servidor precisa em um só lugar
-                    </h2>
-                    <p class="text-slate-400 text-base sm:text-lg">
-                        Comandos rápidos, intuitivos e organizados para manter sua comunidade ativa, segura e divertida todos os dias.
-                    </p>
-                </div>
-
-                <!-- Grid de Categorias (4 Cards) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                    
-                    <!-- Categoria 1: Moderação -->
-                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
-                        <div>
-                            <div class="w-14 h-14 rounded-2xl bg-Pingo-primary/10 border border-Pingo-primary/20 flex items-center justify-center text-Pingo-primary mb-6">
-                                <i class="ph-duotone ph-shield-check text-3xl"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-xl text-white mb-3">Moderação</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Ferramentas completas para administrar e proteger seu servidor contra spam, raids e infrações com agilidade.
-                            </p>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Banimento, expulsão e mute</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Limpeza rápida de chat</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Registro de advertências</li>
-                        </ul>
-                    </div>
-
-                    <!-- Categoria 2: Diversão -->
-                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
-                        <div>
-                            <div class="w-14 h-14 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-6">
-                                <i class="ph-duotone ph-game-controller text-3xl"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-xl text-white mb-3">Diversão</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Comandos interativos e minigames criativos para engajar os membros e animar os canais de texto.
-                            </p>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Minigames e desafios</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Manipulação de imagens</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Interações entre membros</li>
-                        </ul>
-                    </div>
-
-                    <!-- Categoria 3: Social -->
-                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
-                        <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-400/10 border border-blue-400/20 flex items-center justify-center text-blue-400 mb-6">
-                                <i class="ph-duotone ph-users-three text-3xl"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-xl text-white mb-3">Social</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Fortaleça os laços da comunidade com perfis personalizáveis, pontos de reputação e rankings.
-                            </p>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Perfil de usuário customizado</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Sistema de reputação (+rep)</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Economia e ranking global</li>
-                        </ul>
-                    </div>
-
-                    <!-- Categoria 4: Utilidades -->
-                    <div class="bg-Pingo-card border border-Pingo-border rounded-3xl p-7 card-hover reveal flex flex-col justify-between">
-                        <div>
-                            <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 mb-6">
-                                <i class="ph-duotone ph-wrench text-3xl"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-xl text-white mb-3">Utilidades</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Ferramentas práticas no dia a dia que facilitam o gerenciamento e trazem informações úteis em segundos.
-                            </p>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/5 pt-4">
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Informações de servidor e avatar</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Sorteios e enquetes rápidas</li>
-                            <li class="flex items-center gap-2"><i class="ph-bold ph-check text-Pingo-primary"></i> Lembretes e calculadora</li>
-                        </ul>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SEÇÃO DE INFORMAÇÕES SOBRE O Pingo
-             ===================================================================== -->
-        <section id="sobre" class="py-20 lg:py-28 relative bg-gradient-to-b from-transparent via-Pingo-card/40 to-transparent border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-Pingo-card border border-Pingo-border rounded-[2rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden reveal">
-                    
-                    <!-- Brilho sutil interno -->
-                    <div class="absolute -right-24 -top-24 w-80 h-80 bg-Pingo-primary/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
                         
-                        <!-- Coluna Esquerda: Texto Principal -->
-                        <div class="lg:col-span-6 space-y-6">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-Pingo-primary/10 text-Pingo-primary text-xs font-bold uppercase tracking-wider">
-                                <i class="ph-fill ph-sparkle"></i> Sobre o Projeto
+                        <!-- Coluna de Texto e Ações -->
+                        <div class="flex-1 text-center lg:text-left max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-sky-400 text-xs sm:text-sm font-medium mb-6">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                                <span>Comandos de Barra (/) e Prefixo (!!)</span>
                             </div>
-                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-                                Feito sob medida para elevar o padrão da sua comunidade
-                            </h2>
-                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                                O <strong data-bot-name class="text-white">Pingo</strong> nasceu com a missão de unir desempenho, simplicidade e recursos completos em uma única aplicação, evitando que você precise encher seu servidor com dezenas de bots diferentes.
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                                Conheça o <span data-config="botName" class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-400 to-blue-500">Pingo</span>, o aliado da sua comunidade.
+                            </h1>
+
+                            <p data-config="shortDescription" class="text-base sm:text-lg text-slate-300 leading-relaxed mb-4">
+                                Moderação eficiente, sistema de economia dinâmico, comandos de diversão e informações detalhadas em um só lugar — rápido, estável e fácil de configurar.
                             </p>
-                            <div class="pt-2">
-                                <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-Pingo-primary hover:text-sky-300 font-bold text-base group">
-                                    <span>Convidar o <span data-bot-name>Pingo</span> agora mesmo</span>
-                                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+
+                            <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-8">
+                                Adicione o <strong data-config="botName" class="text-slate-200 font-semibold">Pingo</strong> ao seu servidor Discord em poucos cliques e transforme a experiência dos seus membros hoje mesmo.
+                            </p>
+
+                            <!-- Botões Principais -->
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                                <a data-config="inviteLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-xl shadow-blue-600/30 hover:shadow-blue-500/45 transition-all duration-200 transform hover:-translate-y-0.5">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                    <span>Adicionar ao Discord</span>
+                                </a>
+
+                                <a data-config="supportLink" href="https://discord.gg/cGZjd6Umwx" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 transition-all duration-200 transform hover:-translate-y-0.5">
+                                    <i data-lucide="life-buoy" class="w-5 h-5 text-sky-400"></i>
+                                    <span>Servidor de Suporte</span>
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Coluna Direita: 3 Pilares -->
-                        <div class="lg:col-span-6 space-y-5">
-                            
-                            <!-- Pilar 1 -->
-                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-Pingo-dark/60 border border-white/5">
-                                <div class="w-12 h-12 rounded-xl bg-Pingo-primary/15 text-Pingo-primary flex items-center justify-center shrink-0">
-                                    <i class="ph-duotone ph-users text-2xl"></i>
+                        <!-- Coluna da Foto de Perfil Oficial em Destaque -->
+                        <div class="flex-shrink-0 flex justify-center">
+                            <div class="relative group animate-float">
+                                <!-- Anéis de brilho ao redor do avatar -->
+                                <div class="absolute -inset-4 bg-gradient-to-tr from-blue-600 via-sky-400 to-indigo-600 rounded-full blur-2xl opacity-35 group-hover:opacity-55 transition duration-500"></div>
+                                <div class="relative p-2 rounded-full bg-gradient-to-b from-blue-500/40 to-slate-800/60 border border-blue-400/30 shadow-2xl">
+                                    <img 
+                                        data-config="avatar" 
+                                        src="https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO" 
+                                        alt="Foto de perfil oficial do bot Pingo" 
+                                        onerror="this.src='https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'"
+                                        class="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full object-cover shadow-inner bg-slate-900"
+                                    >
                                 </div>
-                                <div>
-                                    <h3 class="font-display font-bold text-lg text-white mb-1">Desenvolvido para comunidades do Discord</h3>
-                                    <p class="text-sm text-slate-400 leading-relaxed">
-                                        Projetado para atender desde pequenos grupos de amigos até grandes servidores públicos com milhares de membros.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Pilar 2 -->
-                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-Pingo-dark/60 border border-white/5">
-                                <div class="w-12 h-12 rounded-xl bg-Pingo-primary/15 text-Pingo-primary flex items-center justify-center shrink-0">
-                                    <i class="ph-duotone ph-arrows-clockwise text-2xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-display font-bold text-lg text-white mb-1">Atualizações e melhorias constantes</h3>
-                                    <p class="text-sm text-slate-400 leading-relaxed">
-                                        Novos comandos, otimizações de resposta e ajustes baseados diretamente nas sugestões da comunidade no servidor oficial.
-                                    </p>
+                                <!-- Badge de status online -->
+                                <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F172A]/95 border border-slate-700 shadow-lg backdrop-blur-md">
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20"></span>
+                                    <span class="text-xs font-semibold text-slate-200">Online e Pronto</span>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Pilar 3 -->
-                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-Pingo-dark/60 border border-white/5">
-                                <div class="w-12 h-12 rounded-xl bg-Pingo-primary/15 text-Pingo-primary flex items-center justify-center shrink-0">
-                                    <i class="ph-duotone ph-lightning text-2xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-display font-bold text-lg text-white mb-1">Foco em praticidade, organização e diversão</h3>
-                                    <p class="text-sm text-slate-400 leading-relaxed">
-                                        Interface limpa nos comandos (Slash Commands), respostas rápidas e zero complicação para configurar e usar.
-                                    </p>
-                                </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Principais Recursos -->
+            <div class="py-16 sm:py-24 border-t border-slate-800/70 bg-[#090E1A]/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Recursos Principais</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                            Tudo o que seu servidor precisa
+                        </h2>
+                        <p class="mt-3 text-slate-400 text-base">
+                            Projetado para oferecer desempenho, organização e engajamento sem complicações.
+                        </p>
+                    </div>
+
+                    <!-- Grid de Cards de Recursos -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        
+                        <!-- Card 1: Moderação -->
+                        <div class="group p-6 rounded-2xl bg-[#0F172A]/90 border border-slate-800 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                            <div class="w-12 h-12 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-5 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
                             </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Moderação Segura</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Mantenha a ordem no seu servidor com ferramentas ágeis de punição, limpeza de mensagens e registros organizados para a equipe.
+                            </p>
+                        </div>
 
+                        <!-- Card 2: Economia -->
+                        <div class="group p-6 rounded-2xl bg-[#0F172A]/90 border border-slate-800 hover:border-sky-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5 group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all duration-300">
+                                <i data-lucide="coins" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Economia Engajante</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Estimule a participação ativa dos membros com recompensas, saldos, transferências e progressão contínua na comunidade.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Diversão -->
+                        <div class="group p-6 rounded-2xl bg-[#0F172A]/90 border border-slate-800 hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5 group-hover:scale-110 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Diversão e Interação</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Quebre o gelo nos canais de texto com comandos interativos e dinâmicos pensados para entreter os membros a qualquer hora.
+                            </p>
+                        </div>
+
+                        <!-- Card 4: Informações -->
+                        <div class="group p-6 rounded-2xl bg-[#0F172A]/90 border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300">
+                                <i data-lucide="info" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Informações Úteis</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Consulte detalhes completos sobre usuários, servidores, avatares e estatísticas técnicas de maneira instantânea.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Banner de Acesso Rápido aos Comandos -->
+                    <div class="mt-14 p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-blue-950/90 via-[#0F172A] to-slate-900 border border-blue-500/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+                        <div class="text-center md:text-left">
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">
+                                Quer explorar todas as funcionalidades?
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300">
+                                Acesse nossa lista completa de comandos organizados por categoria com suporte a <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 font-mono text-xs">/</code> e <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 font-mono text-xs">!!</code>.
+                            </p>
+                        </div>
+                        <button onclick="navigateTo('comandos')" class="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 transition-all cursor-pointer">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                            <span>Ver Comandos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 2: CATÁLOGO DE COMANDOS                                    -->
+        <!-- ================================================================= -->
+        <section id="page-comandos" class="page-view hidden py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Sub-navegação / Breadcrumb -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800/80">
+                    <div class="flex items-center gap-2 text-sm text-slate-400">
+                        <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="hover:text-white transition-colors">Início</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600"></i>
+                        <span class="text-sky-400 font-medium">Comandos</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800">
+                        <span>Prefixos suportados:</span>
+                        <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-sky-400 font-mono font-semibold">/</code>
+                        <span>e</span>
+                        <code class="px-1.5 py-0.5 rounded bg-blue-500/20 text-sky-400 font-mono font-semibold">!!</code>
+                    </div>
+                </div>
+
+                <!-- Cabeçalho da Página de Comandos -->
+                <div class="max-w-3xl mb-10">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Comandos do <span data-config="botName" class="text-sky-400">Pingo</span>
+                    </h1>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Pesquise pelo nome ou descrição e filtre por categoria para ver como utilizar cada comando no seu servidor.
+                    </p>
+                </div>
+
+                <!-- Barra de Pesquisa e Filtros por Categoria -->
+                <div class="bg-[#0F172A]/90 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-8 shadow-xl">
+                    <div class="flex flex-col lg:flex-row gap-4 justify-between">
+                        
+                        <!-- Input de Pesquisa -->
+                        <div class="relative flex-grow max-w-xl">
+                            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input 
+                                type="text" 
+                                id="command-search" 
+                                placeholder="Buscar comando pelo nome ou descrição..." 
+                                class="w-full pl-12 pr-10 py-3 rounded-xl bg-[#070B14] border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm sm:text-base"
+                            >
+                            <button id="clear-search-btn" type="button" onclick="clearCommandSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Contador de Resultados -->
+                        <div class="flex items-center justify-between lg:justify-end gap-3 text-sm text-slate-400">
+                            <span id="commands-count-badge" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 font-medium text-slate-300">
+                                0 comandos exibidos
+                            </span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- =====================================================================
-             CHAMADA FINAL (CTA BANNER)
-             ===================================================================== -->
-        <section class="py-16 lg:py-24">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
-                    Pronto para transformar seu servidor?
-                </h2>
-                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto">
-                    Adicione o <span data-bot-name>Pingo</span> gratuitamente em poucos cliques e descubra um novo jeito de gerenciar e divertir sua comunidade.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-primary hover:bg-sky-300 text-Pingo-dark font-extrabold text-base btn-primary-glow flex items-center justify-center gap-2.5">
-                        <i class="ph-bold ph-plus-circle text-xl"></i>
-                        <span>Adicionar o <span data-bot-name>Pingo</span></span>
-                    </a>
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-Pingo-card hover:bg-slate-800 text-white border border-Pingo-border font-bold text-base transition-colors flex items-center justify-center gap-2.5">
-                        <i class="ph-fill ph-discord-logo text-xl text-Pingo-primary"></i>
-                        <span>Entrar no Servidor Oficial</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- =====================================================================
-         RODAPÉ PROFISSIONAL
-         ===================================================================== -->
-    <footer class="bg-Pingo-card/80 border-t border-Pingo-border pt-12 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/5">
-                
-                <!-- Logo (avatarUrl) e Nome -->
-                <div class="flex items-center gap-3">
-                    <img data-bot-avatar src="./assets/Pingo_logo.png" alt="Logo Pingo" class="w-10 h-10 rounded-full border border-Pingo-primary/50 object-cover" onerror="this.src='https://placehold.co/100x100/0D152B/38BDF8?text=P'">
-                    <div>
-                        <span data-bot-name class="font-display font-extrabold text-lg text-white block leading-none">Pingo</span>
-                        <span class="text-xs text-slate-400">Assistente Multifuncional Discord</span>
+                    <!-- Botões de Filtro por Categoria -->
+                    <div id="category-filters" class="flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-slate-800/80">
+                        <button type="button" data-category="todos" onclick="filterCommands('todos')" class="category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-md shadow-blue-600/20 transition-all cursor-pointer">
+                            Todos
+                        </button>
+                        <button type="button" data-category="moderacao" onclick="filterCommands('moderacao')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/70 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/50 transition-all cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="shield" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <span>Moderação</span>
+                        </button>
+                        <button type="button" data-category="economia" onclick="filterCommands('economia')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/70 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/50 transition-all cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="coins" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span>Economia</span>
+                        </button>
+                        <button type="button" data-category="diversao" onclick="filterCommands('diversao')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/70 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/50 transition-all cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            <span>Diversão</span>
+                        </button>
+                        <button type="button" data-category="informacoes" onclick="filterCommands('informacoes')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/70 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/50 transition-all cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            <span>Informações</span>
+                        </button>
+                        <button type="button" data-category="administracao" onclick="filterCommands('administracao')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/70 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/50 transition-all cursor-pointer flex items-center gap-1.5">
+                            <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>Administração e Configuração</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Links Funcionais do Rodapé -->
-                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
-                    <a href="#inicio" class="text-slate-400 hover:text-white transition-colors">Início</a>
-                    <a href="#funcionalidades" class="text-slate-400 hover:text-white transition-colors">Funcionalidades</a>
-                    <a data-link-convite href="#" target="_blank" rel="noopener noreferrer" class="text-Pingo-primary hover:text-sky-300 transition-colors flex items-center gap-1.5">
-                        <i class="ph-bold ph-plus-circle"></i> Adicionar Bot
-                    </a>
-                    <a data-link-suporte href="#" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-Pingo-primary transition-colors flex items-center gap-1.5">
-                        <i class="ph-fill ph-discord-logo"></i> Servidor Oficial
-                    </a>
+                <!-- Lista / Grid de Comandos -->
+                <div id="commands-container" class="space-y-4">
+                    <!-- Renderizado dinamicamente via JavaScript a partir de PINGO_COMMANDS -->
                 </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 3: TERMOS DE SERVIÇO                                       -->
+        <!-- ================================================================= -->
+        <section id="page-termos" class="page-view hidden py-12 sm:py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Sub-navegação / Breadcrumb Documentos -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800/80">
+                    <div class="flex items-center gap-2 text-sm text-slate-400">
+                        <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="hover:text-white transition-colors">Início</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600"></i>
+                        <span class="text-sky-400 font-medium">Termos de Serviço</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="navigateTo('privacidade')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer">
+                            Ver Política de Privacidade →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Documento Estruturado -->
+                <article class="bg-[#0F172A]/95 border border-slate-800 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+                    <header class="pb-8 mb-8 border-b border-slate-800">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-sky-400 text-xs font-semibold mb-4">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                            <span>Documento Legal</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                            Termos de Serviço — Pingo
+                        </h1>
+                        <p class="text-sm text-slate-400">
+                            Última atualização: <span data-config="lastUpdated" class="text-slate-200 font-medium">12/12/2026</span>
+                        </p>
+                    </header>
+
+                    <div class="space-y-8 text-slate-300 leading-relaxed text-base">
+                        <p class="text-slate-200 bg-slate-900/80 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                            Ao adicionar ou utilizar o Pingo ("Bot") em um servidor do Discord, você concorda com estes Termos de Serviço. Caso não concorde, remova o Bot do seu servidor e pare de utilizá-lo.
+                        </p>
+
+                        <!-- Seção 1 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">1</span>
+                                <span>Uso Aceitável</span>
+                            </h2>
+                            <p>
+                                Você concorda em usar o Bot apenas para fins legítimos e de acordo com os 
+                                <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 font-medium">Termos de Serviço do Discord</a> 
+                                e as 
+                                <a href="https://discord.com/guidelines" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 font-medium">Diretrizes da Comunidade do Discord</a>.
+                            </p>
+                            <p>
+                                É estritamente proibido explorar falhas (bugs), sobrecarregar intencionalmente os comandos (spam/flood) ou tentar obter acesso não autorizado aos sistemas e bancos de dados do Bot.
+                            </p>
+                        </section>
+
+                        <!-- Seção 2 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">2</span>
+                                <span>Disponibilidade e Alterações</span>
+                            </h2>
+                            <p>
+                                O Bot é fornecido "como está" e "conforme disponível". Não garantimos funcionamento ininterrupto ou livre de erros.
+                            </p>
+                            <p>
+                                Recursos, comandos e funcionalidades podem ser adicionados, alterados ou removidos a qualquer momento, sem aviso prévio.
+                            </p>
+                        </section>
+
+                        <!-- Seção 3 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">3</span>
+                                <span>Suspensão e Bloqueio</span>
+                            </h2>
+                            <p>
+                                Reservamo-nos o direito de restringir ou bloquear o acesso de qualquer usuário ou servidor ao Bot, a qualquer momento, caso seja identificado mau uso, abuso de comandos ou violação destes Termos.
+                            </p>
+                        </section>
+
+                        <!-- Seção 4 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">4</span>
+                                <span>Limitação de Responsabilidade</span>
+                            </h2>
+                            <p>
+                                Não nos responsabilizamos por eventuais perdas de dados, falhas de configuração em servidores ou danos indiretos decorrentes do uso ou da indisponibilidade do Bot.
+                            </p>
+                        </section>
+
+                        <!-- Seção 5 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">5</span>
+                                <span>Contato</span>
+                            </h2>
+                            <p>
+                                Em caso de dúvidas sobre estes Termos, entre em contato pelo nosso servidor de suporte:
+                            </p>
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="message-square" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                                    <a data-config="supportLink" href="https://discord.gg/cGZjd6Umwx" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 break-all">
+                                        https://discord.gg/cGZjd6Umwx
+                                    </a>
+                                </div>
+                                <p class="text-sm text-slate-400 pt-1">Ou pelo e-mail:</p>
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="mail" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                                    <a data-config="emailLink" href="mailto:kayky.segundo2026@gmail.com" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 break-all">
+                                        kayky.segundo2026@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 4: POLÍTICA DE PRIVACIDADE                                 -->
+        <!-- ================================================================= -->
+        <section id="page-privacidade" class="page-view hidden py-12 sm:py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Sub-navegação / Breadcrumb Documentos -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800/80">
+                    <div class="flex items-center gap-2 text-sm text-slate-400">
+                        <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="hover:text-white transition-colors">Início</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600"></i>
+                        <span class="text-sky-400 font-medium">Política de Privacidade</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="navigateTo('termos')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer">
+                            ← Ver Termos de Serviço
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Documento Estruturado -->
+                <article class="bg-[#0F172A]/95 border border-slate-800 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
+                    <header class="pb-8 mb-8 border-b border-slate-800">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-sky-400 text-xs font-semibold mb-4">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span>Privacidade e Proteção de Dados</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                            Política de Privacidade — Pingo
+                        </h1>
+                        <p class="text-sm text-slate-400">
+                            Última atualização: <span data-config="lastUpdated" class="text-slate-200 font-medium">12/12/2026</span>
+                        </p>
+                    </header>
+
+                    <div class="space-y-8 text-slate-300 leading-relaxed text-base">
+                        <p class="text-slate-200 bg-slate-900/80 border-l-4 border-sky-400 p-4 rounded-r-xl">
+                            Esta Política de Privacidade explica quais informações o Pingo coleta, como elas são utilizadas e como você pode solicitar a exclusão dos seus dados.
+                        </p>
+
+                        <!-- Seção 1 -->
+                        <section class="space-y-4">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">1</span>
+                                <span>Dados Coletados</span>
+                            </h2>
+                            <p>
+                                Para funcionar corretamente, o Bot pode coletar e armazenar apenas os dados técnicos necessários:
+                            </p>
+                            <div class="space-y-3 pl-1">
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90">
+                                    <p><strong class="text-white">Identificadores do Discord:</strong> IDs de usuários, IDs de servidores, IDs de canais e IDs de cargos.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90">
+                                    <p><strong class="text-white">Configurações do Servidor:</strong> Preferências definidas pelos administradores, como prefixos, canais de log, mensagens de boas-vindas ou permissões.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90">
+                                    <p><strong class="text-white">Dados de Uso:</strong> Informações geradas pela interação com os comandos, como saldo da economia, níveis/XP ou registros de moderação, conforme as funções ativas no seu servidor.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90">
+                                    <p><strong class="text-white">Conteúdo de Mensagens:</strong> O Pingo oferece comandos de barra (/) e comandos por prefixo (!!). Para reconhecer e executar os comandos por prefixo, o Bot precisa processar o conteúdo das mensagens enviadas nos servidores onde possui essa funcionalidade habilitada. Esse conteúdo é processado para identificar os comandos e não é armazenado permanentemente como histórico de conversas.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Seção 2 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">2</span>
+                                <span>Como Usamos os Dados</span>
+                            </h2>
+                            <p>Os dados coletados são utilizados exclusivamente para:</p>
+                            <ul class="list-disc pl-6 space-y-2 text-slate-300">
+                                <li>Executar os comandos e manter as funcionalidades do Bot ativas nos servidores;</li>
+                                <li>Salvar o progresso e as configurações personalizadas de cada servidor ou usuário;</li>
+                                <li>Prevenir abusos, spam e garantir a segurança do serviço.</li>
+                            </ul>
+                        </section>
+
+                        <!-- Seção 3 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">3</span>
+                                <span>Compartilhamento e Armazenamento</span>
+                            </h2>
+                            <p>
+                                Não vendemos, alugamos ou compartilhamos seus dados com terceiros.
+                            </p>
+                            <p>
+                                Os dados ficam armazenados em banco de dados protegido e são mantidos apenas enquanto o Bot estiver ativo no servidor ou enquanto forem necessários para o funcionamento dos recursos.
+                            </p>
+                        </section>
+
+                        <!-- Seção 4 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">4</span>
+                                <span>Exclusão de Dados e Seus Direitos</span>
+                            </h2>
+                            <p>
+                                Ao remover o Bot de um servidor, as configurações associadas àquele servidor deixam de ser utilizadas e podem ser excluídas.
+                            </p>
+                            <p>
+                                Qualquer usuário pode solicitar a visualização ou a exclusão completa dos seus dados armazenados entrando em contato pelo servidor de suporte:
+                            </p>
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="message-square" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                                    <a data-config="supportLink" href="https://discord.gg/cGZjd6Umwx" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 break-all">
+                                        https://discord.gg/cGZjd6Umwx
+                                    </a>
+                                </div>
+                                <p class="text-sm text-slate-400 pt-1">Ou pelo e-mail:</p>
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="mail" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                                    <a data-config="emailLink" href="mailto:kayky.segundo2026@gmail.com" class="text-sky-400 hover:text-sky-300 underline underline-offset-4 break-all">
+                                        kayky.segundo2026@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Seção 5 -->
+                        <section class="space-y-3">
+                            <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600/20 text-sky-400 text-sm font-bold flex items-center justify-center border border-blue-500/30">5</span>
+                                <span>Alterações nesta Política</span>
+                            </h2>
+                            <p>
+                                Esta Política pode ser atualizada periodicamente. Recomendamos que você revise esta página ocasionalmente para acompanhar eventuais mudanças.
+                            </p>
+                        </section>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ PROFISSIONAL                                                   -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-slate-800/80 bg-[#050811] text-slate-400 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800/70">
+                
+                <!-- Coluna Marca e Descrição -->
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="inline-flex items-center gap-3 group">
+                        <img data-config="avatar" src="https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO" alt="Logo Pingo" onerror="this.src='https://placehold.co/400x400/1D4ED8/FFFFFF?text=PINGO'" class="w-9 h-9 rounded-full object-cover border border-blue-500/40">
+                        <span data-config="botName" class="text-xl font-extrabold text-white group-hover:text-sky-400 transition-colors">Pingo</span>
+                    </a>
+                    <p data-config="footerDescription" class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Transformando comunidades no Discord com ferramentas modernas de moderação, economia, entretenimento e utilidades.
+                    </p>
+                </div>
+
+                <!-- Coluna Navegação -->
+                <div class="md:col-span-3 space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-white">Navegação</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="hover:text-sky-400 transition-colors">Início</a>
+                        </li>
+                        <li>
+                            <a href="#comandos" onclick="navigateTo('comandos'); return false;" class="hover:text-sky-400 transition-colors">Comandos</a>
+                        </li>
+                        <li>
+                            <a data-config="inviteLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Adicionar ao Discord</a>
+                        </li>
+                        <li>
+                            <a data-config="supportLink" href="https://discord.gg/cGZjd6Umwx" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Servidor de Suporte</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Legal -->
+                <div class="md:col-span-4 space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-white">Legal & Suporte</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="#termos" onclick="navigateTo('termos'); return false;" class="hover:text-sky-400 transition-colors">Termos de Serviço</a>
+                        </li>
+                        <li>
+                            <a href="#privacidade" onclick="navigateTo('privacidade'); return false;" class="hover:text-sky-400 transition-colors">Política de Privacidade</a>
+                        </li>
+                        <li class="pt-1">
+                            <a data-config="emailLink" href="mailto:kayky.segundo2026@gmail.com" class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-sky-400 transition-colors">
+                                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                <span data-config="emailText">kayky.segundo2026@gmail.com</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
 
-            <!-- Direitos Autorais e Mensagem -->
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                 <p>
-                    &copy; <span id="current-year"></span> <span data-bot-name class="text-slate-200 font-semibold">Pingo</span>. Todos os direitos reservados.
+                    © <span data-config="copyrightYear">2026</span> <span data-config="botName">Pingo</span>. Todos os direitos reservados.
                 </p>
-                <p class="flex items-center gap-1.5 text-slate-300">
-                    Desenvolvido com <i class="ph-fill ph-heart text-Pingo-primary"></i> para comunidades do Discord.
+                <p class="text-slate-600">
+                    Não afiliado ao Discord Inc.
                 </p>
             </div>
         </div>
     </footer>
 
-    <!-- =====================================================================
-         SCRIPTS DE INICIALIZAÇÃO E INTERATIVIDADE
-         ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DA APLICAÇÃO (ROTEAMENTO, CONFIGURAÇÃO E CATÁLOGO DE COMANDOS) -->
+    <!-- ===================================================================== -->
     <script>
+        // Estado atual da aplicação
+        let currentCategory = 'todos';
+        let currentSearch = '';
+
+        // Mapeamento de nomes amigáveis e estilos para as categorias
+        const CATEGORY_META = {
+            moderacao: { label: 'Moderação', color: 'text-blue-400 bg-blue-500/15 border-blue-500/30', icon: 'shield' },
+            economia: { label: 'Economia', color: 'text-sky-400 bg-sky-500/15 border-sky-500/30', icon: 'coins' },
+            diversao: { label: 'Diversão', color: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30', icon: 'sparkles' },
+            informacoes: { label: 'Informações', color: 'text-cyan-400 bg-cyan-500/15 border-cyan-500/30', icon: 'info' },
+            administracao: { label: 'Administração e Configuração', color: 'text-amber-400 bg-amber-500/15 border-amber-500/30', icon: 'settings' }
+        };
+
+        /**
+         * Aplica todas as definições de PINGO_CONFIG na interface
+         */
+        function applyConfiguration() {
+            // 1. Aplica paleta de cores personalizada via variáveis CSS
+            if (PINGO_CONFIG.themeColors) {
+                const root = document.documentElement;
+                root.style.setProperty('--color-bg-dark', PINGO_CONFIG.themeColors.bgDark);
+                root.style.setProperty('--color-bg-card', PINGO_CONFIG.themeColors.bgCard);
+                root.style.setProperty('--color-border', PINGO_CONFIG.themeColors.border);
+                root.style.setProperty('--color-primary', PINGO_CONFIG.themeColors.primary);
+                root.style.setProperty('--color-primary-hover', PINGO_CONFIG.themeColors.primaryHover);
+                root.style.setProperty('--color-accent', PINGO_CONFIG.themeColors.accent);
+            }
+
+            // 2. Atualiza título da aba
+            document.title = `${PINGO_CONFIG.botName} — ${PINGO_CONFIG.tagline}`;
+
+            // 3. Injeta textos configuráveis
+            document.querySelectorAll('[data-config="botName"]').forEach(el => el.textContent = PINGO_CONFIG.botName);
+            document.querySelectorAll('[data-config="shortDescription"]').forEach(el => el.textContent = PINGO_CONFIG.shortDescription);
+            document.querySelectorAll('[data-config="footerDescription"]').forEach(el => el.textContent = PINGO_CONFIG.footerDescription);
+            document.querySelectorAll('[data-config="lastUpdated"]').forEach(el => el.textContent = PINGO_CONFIG.documentsLastUpdated);
+            document.querySelectorAll('[data-config="copyrightYear"]').forEach(el => el.textContent = PINGO_CONFIG.copyrightYear);
+            document.querySelectorAll('[data-config="emailText"]').forEach(el => el.textContent = PINGO_CONFIG.contactEmail);
+
+            // 4. Injeta imagens (avatar)
+            document.querySelectorAll('[data-config="avatar"]').forEach(img => {
+                img.src = PINGO_CONFIG.avatarUrl;
+                img.alt = `Foto oficial do bot ${PINGO_CONFIG.botName}`;
+            });
+
+            // 5. Injeta links oficiais
+            document.querySelectorAll('[data-config="inviteLink"]').forEach(link => {
+                link.href = PINGO_CONFIG.inviteUrl;
+            });
+            document.querySelectorAll('[data-config="supportLink"]').forEach(link => {
+                link.href = PINGO_CONFIG.supportServerUrl;
+                if (link.textContent.trim().startsWith('http')) {
+                    link.textContent = PINGO_CONFIG.supportServerUrl;
+                }
+            });
+            document.querySelectorAll('[data-config="emailLink"]').forEach(link => {
+                link.href = `mailto:${PINGO_CONFIG.contactEmail}`;
+                if (link.textContent.trim().includes('@')) {
+                    link.textContent = PINGO_CONFIG.contactEmail;
+                }
+            });
+        }
+
+        /**
+         * Navegação SPA sem recarregamento de página, com suporte a hash (#)
+         */
+        function navigateTo(pageId) {
+            const validPages = ['inicio', 'comandos', 'termos', 'privacidade'];
+            const target = validPages.includes(pageId) ? pageId : 'inicio';
+
+            // Oculta todas as seções
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Exibe a seção escolhida
+            const activeSection = document.getElementById(`page-${target}`);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // Atualiza estado visual dos links no menu Desktop
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isTarget = link.getAttribute('data-nav') === target;
+                if (isTarget) {
+                    link.classList.add('text-white', 'bg-slate-800/70');
+                    link.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/40');
+                } else {
+                    link.classList.remove('text-white', 'bg-slate-800/70');
+                    link.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/40');
+                }
+            });
+
+            // Atualiza estado visual dos links no menu Mobile
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                const isTarget = link.getAttribute('data-nav-mobile') === target;
+                if (isTarget) {
+                    link.classList.add('text-white', 'bg-blue-600/15', 'border', 'border-blue-500/30');
+                    link.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/50');
+                } else {
+                    link.classList.remove('text-white', 'bg-blue-600/15', 'border', 'border-blue-500/30');
+                    link.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/50');
+                }
+            });
+
+            // Atualiza URL sem saltar bruscamente
+            if (window.location.hash !== `#${target}`) {
+                history.replaceState(null, '', `#${target}`);
+            }
+
+            // Rola suavemente para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Controle do Menu Mobile
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.add('hidden');
+            icon.setAttribute('data-lucide', 'menu');
+            lucide.createIcons();
+        }
+
+        /**
+         * Renderiza o catálogo de comandos com base na busca e categoria ativa
+         */
+        function renderCommands() {
+            const container = document.getElementById('commands-container');
+            const countBadge = document.getElementById('commands-count-badge');
+
+            // Filtra os comandos cadastrados em PINGO_COMMANDS
+            const filtered = PINGO_COMMANDS.filter(cmd => {
+                const matchesCategory = currentCategory === 'todos' || cmd.category === currentCategory;
+                const searchLower = currentSearch.toLowerCase().trim();
+                const matchesSearch = !searchLower || 
+                    cmd.name.toLowerCase().includes(searchLower) || 
+                    cmd.description.toLowerCase().includes(searchLower);
+                return matchesCategory && matchesSearch;
+            });
+
+            countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'comando exibido' : 'comandos exibidos'}`;
+
+            // Estado Vazio: Nenhum comando cadastrado ainda ou nenhum encontrado na busca
+            if (PINGO_COMMANDS.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 sm:p-12 rounded-3xl bg-[#0F172A]/80 border border-slate-800 text-center max-w-2xl mx-auto">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/30 text-sky-400 flex items-center justify-center mx-auto mb-5">
+                            <i data-lucide="terminal" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Catálogo pronto para receber os comandos</h3>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+                            Nenhum comando foi registrado ainda no arquivo de configuração. Assim que você adicionar os comandos reais do <strong class="text-slate-200">${PINGO_CONFIG.botName}</strong> na lista <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 font-mono text-xs">PINGO_COMMANDS</code>, eles aparecerão aqui automaticamente organizados por categoria.
+                        </p>
+                        <div class="inline-flex flex-wrap justify-center gap-2 text-xs text-slate-400">
+                            <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800">Suporte a <code class="text-sky-400">/comando</code></span>
+                            <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800">Suporte a <code class="text-sky-400">!!comando</code></span>
+                            <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800">Parâmetros e Exemplos</span>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-10 rounded-3xl bg-[#0F172A]/80 border border-slate-800 text-center">
+                        <i data-lucide="search-x" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-1">Nenhum comando encontrado</h3>
+                        <p class="text-sm text-slate-400 mb-4">Não encontramos nenhum comando correspondente ao filtro ou termo pesquisado.</p>
+                        <button type="button" onclick="resetCommandFilters()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors cursor-pointer">
+                            Limpar filtros
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Renderiza cada comando encontrado
+            container.innerHTML = filtered.map((cmd, idx) => {
+                const catMeta = CATEGORY_META[cmd.category] || { label: cmd.category, color: 'text-slate-300 bg-slate-800 border-slate-700', icon: 'terminal' };
+                
+                // Badges de forma de utilização (/ e !!)
+                let usageBadges = '';
+                if (cmd.hasSlash) {
+                    usageBadges += `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-blue-600/20 text-sky-400 border border-blue-500/30">${PINGO_CONFIG.slashPrefix}${cmd.name}</span>`;
+                }
+                if (cmd.hasPrefix) {
+                    usageBadges += `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700">${PINGO_CONFIG.textPrefix}${cmd.name}</span>`;
+                }
+
+                // Parâmetros (se existirem)
+                let paramsHtml = '';
+                if (cmd.parameters && cmd.parameters.length > 0) {
+                    paramsHtml = `
+                        <div class="mt-4 pt-4 border-t border-slate-800/80">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Parâmetros</span>
+                            <div class="flex flex-wrap gap-2">
+                                ${cmd.parameters.map(p => `
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-slate-800 text-xs">
+                                        <code class="font-mono text-sky-400 font-semibold">${p.name}</code>
+                                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold ${p.required ? 'bg-rose-500/15 text-rose-400' : 'bg-slate-800 text-slate-400'}">
+                                            ${p.required ? 'Obrigatório' : 'Opcional'}
+                                        </span>
+                                        ${p.desc ? `<span class="text-slate-400">— ${p.desc}</span>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Exemplos (se existirem)
+                let examplesHtml = '';
+                if (cmd.examples && cmd.examples.length > 0) {
+                    examplesHtml = `
+                        <div class="mt-4 pt-4 border-t border-slate-800/80">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Exemplos de Utilização</span>
+                            <div class="flex flex-wrap gap-2">
+                                ${cmd.examples.map(ex => `
+                                    <button type="button" onclick="copyText('${ex.replace(/'/g, "\\'")}')" title="Clique para copiar" class="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070B14] hover:bg-slate-900 border border-slate-800 hover:border-blue-500/40 text-xs font-mono text-slate-300 transition-all cursor-pointer">
+                                        <span>${ex}</span>
+                                        <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400"></i>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-5 sm:p-6 rounded-2xl bg-[#0F172A]/95 border border-slate-800 hover:border-slate-700 transition-all shadow-lg">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 class="text-lg font-bold text-white font-mono">${cmd.name}</h3>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${usageBadges}
+                                </div>
+                            </div>
+                            <span class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${catMeta.color}">
+                                <i data-lucide="${catMeta.icon}" class="w-3.5 h-3.5"></i>
+                                <span>${catMeta.label}</span>
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            ${cmd.description}
+                        </p>
+                        ${paramsHtml}
+                        ${examplesHtml}
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        /**
+         * Filtra comandos por categoria
+         */
+        function filterCommands(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-category') === category;
+                if (isSelected) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-600/20');
+                    btn.classList.remove('bg-slate-800/70', 'text-slate-300', 'hover:text-white', 'hover:bg-slate-800', 'border', 'border-slate-700/50');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-600/20');
+                    btn.classList.add('bg-slate-800/70', 'text-slate-300', 'hover:text-white', 'hover:bg-slate-800', 'border', 'border-slate-700/50');
+                }
+            });
+
+            renderCommands();
+        }
+
+        function clearCommandSearch() {
+            const input = document.getElementById('command-search');
+            input.value = '';
+            currentSearch = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderCommands();
+        }
+
+        function resetCommandFilters() {
+            clearCommandSearch();
+            filterCommands('todos');
+        }
+
+        /**
+         * Copia texto para a área de transferência e mostra notificação visual
+         */
+        function copyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`Comando copiado: ${text}`);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-blue-500/40 text-white text-sm font-medium shadow-2xl transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Inicialização quando o DOM estiver pronto
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Atualiza dinamicamente todos os nomes do bot na página
-            document.querySelectorAll('[data-bot-name]').forEach(el => {
-                el.textContent = BOT_CONFIG.nome;
+            applyConfiguration();
+            renderCommands();
+            lucide.createIcons();
+
+            // Eventos do Menu Mobile
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+            // Evento da Barra de Pesquisa de Comandos
+            const searchInput = document.getElementById('command-search');
+            const clearBtn = document.getElementById('clear-search-btn');
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                if (currentSearch.trim().length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderCommands();
             });
 
-            // 2. Atualiza o título da página e o favicon (ícone da aba) usando o avatarUrl
-            const pageTitle = document.getElementById('page-title');
-            if (pageTitle) {
-                pageTitle.textContent = `${BOT_CONFIG.nome} — Seu Assistente Multifuncional para Discord`;
+            // Roteamento inicial baseado na URL (#comandos, #termos, #privacidade ou #inicio)
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash) {
+                navigateTo(initialHash);
             }
 
-            const favicon = document.getElementById('site-favicon');
-            if (favicon && BOT_CONFIG.avatarUrl) {
-                favicon.href = BOT_CONFIG.avatarUrl;
-            }
-
-            // 3. Atualiza todas as imagens de avatar/logo (cabeçalho, hero e rodapé) com avatarUrl
-            document.querySelectorAll('[data-bot-avatar]').forEach(img => {
-                img.src = BOT_CONFIG.avatarUrl;
-                img.alt = `Logo ${BOT_CONFIG.nome}`;
+            // Escuta alterações no botão Voltar/Avançar do navegador
+            window.addEventListener('hashchange', () => {
+                const hash = window.location.hash.replace('#', '') || 'inicio';
+                navigateTo(hash);
             });
-
-            // 4. Atualiza a descrição curta na seção principal
-            const heroDesc = document.getElementById('hero-description');
-            if (heroDesc && BOT_CONFIG.descricaoCurta) {
-                heroDesc.textContent = BOT_CONFIG.descricaoCurta;
-            }
-
-            // 5. Configura os links de convite OAuth2 e Servidor de Suporte
-            const inviteUrl = BOT_CONFIG.linkConviteOAuth2 && BOT_CONFIG.linkConviteOAuth2.trim() !== ""
-                ? BOT_CONFIG.linkConviteOAuth2
-                : `https://discord.com/oauth2/authorize?client_id=${BOT_CONFIG.botId}&permissions=${BOT_CONFIG.permissoes}&integration_type=0&scope=bot`;
-
-            document.querySelectorAll('[data-link-convite]').forEach(link => {
-                link.href = inviteUrl;
-            });
-
-            document.querySelectorAll('[data-link-suporte]').forEach(link => {
-                link.href = BOT_CONFIG.linkServidorSuporte;
-            });
-
-            // 6. Atualiza o ano atual no rodapé
-            const yearEl = document.getElementById('current-year');
-            if (yearEl) {
-                yearEl.textContent = new Date().getFullYear();
-            }
-
-            // 7. Controle do Menu Mobile
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.toggle('hidden');
-                    if (mobileMenuIcon) {
-                        mobileMenuIcon.className = isHidden ? 'ph ph-list text-2xl' : 'ph ph-x text-2xl';
-                    }
-                });
-
-                // Fecha o menu ao clicar em um link
-                document.querySelectorAll('.mobile-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        if (mobileMenuIcon) {
-                            mobileMenuIcon.className = 'ph ph-list text-2xl';
-                        }
-                    });
-                });
-            }
-
-            // 8. Animação suave de entrada ao rolar a página (Scroll Reveal)
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -40px 0px'
-            });
-
-            revealElements.forEach(el => revealObserver.observe(el));
         });
     </script>
 </body>
-</html>
+</htm
